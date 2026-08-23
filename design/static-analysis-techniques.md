@@ -13,6 +13,8 @@ Layout contained subfeilds aiming for:
  3. Number of lines that were indented in any way (higher is better)
  4. Number of blank lines (higher is better)
  5. Number of spaces within statements (higher is better)
+
+
 Identifiers contained subfeilds aiming for:
  6. High ratio of procedures and functions to lines
  7. High number of different keywords used
