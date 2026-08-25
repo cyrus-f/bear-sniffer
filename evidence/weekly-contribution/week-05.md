@@ -31,9 +31,13 @@ The team worked on developing a plan to allow for the construction of the MVP
 
 ### Harrison White (s4885769)
 
-- Contribution: User research statement - Issue 16
+- Contribution:
+- User research statement - Issue 16
+- Code smells info
+
 - Evidence:
-- Commit 243d524
+- Commit 243d524 (user research statement)
+- Commit 5a676ce (code smells info)
 
 ### Jack Mills (4698717)
 
