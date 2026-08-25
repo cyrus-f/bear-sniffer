@@ -41,8 +41,8 @@ Branch `22-ConceptUIResearch` (merged into `main`)
 
 ### Harrison White (s4885769)
 
-- Contribution: User research document (Issue 16) and code smells document (Issue 26)
-- Evidence: Commit 243d524 (user research statement) and commit 5a676ce (code smells info)
+- Contribution: User research document (Issue 16), code smells document (Issue 26), notes about EduLint (Issue 16)
+- Evidence: Commit 243d524 (user research statement), commit 5a676ce (code smells info), commit bbc7535 (EduLint notes)
 
 ### Jack Mills (4698717)
 
