@@ -15,8 +15,11 @@ The team worked on developing a plan to allow for the construction of the MVP
 ### Cyrus Forudi (s4804301)
 
 - Contribution: Analysis of alternative solutions - issue #17
-- Evidence:
-- Branch `web_guis`
+- Evidence: Branch `web_guis`
+- Contribution: Deeper Analysis of the Project Brief and breakdown into features and tasks
+- Evidence: same as above
+- Contribution: Research into which web GUIs to use for frontend. eg streamlit, gradio, react
+- evidence: issue #15
 
 ### William Kelly (s4882158)
 
