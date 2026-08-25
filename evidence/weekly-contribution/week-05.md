@@ -20,9 +20,19 @@ The team worked on developing a plan to allow for the construction of the MVP
 
 ### William Kelly (s4882158)
 
-- Contribution: Issue #21
-- Evidence:
-- Branch `22-ConceptUIResearch`
+Contribution: 
+ - Issue #21
+ - Issue #23
+ - pre-team meeting research into possible frameworks for UI implementation
+
+Evidence:
+ - Github Issue #21
+ - Github Issue #23 (In progress)
+ - `basic_ui_research.md` > Research into frameworks for UI implementation
+ - `UsabilityPrinciples.md` > Research into usability principles to prescribe guidelines for future designs
+ - `UIDesign.md` > Started breaking down project brief for necessary UI components and started looking into proposed user testing methods.
+
+Branch `22-ConceptUIResearch` (merged into `main`)
 
 ### Jordan Cole (s4802720)
 
