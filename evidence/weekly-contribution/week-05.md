@@ -49,23 +49,18 @@ Evidence:
 
 ### Harrison White (s4885769)
 
-- Contribution: User research document (Issue 16), code smells document (Issue 26), notes about EduLint (Issue 16)
-- Evidence: Commit 243d524 (user research statement), commit 5a676ce (code smells info), commit bbc7535 (EduLint notes)
+- Contribution: User research document (Issue 16), code smells document (Issue 26), notes about
+EduLint (Issue 16)
+- Evidence: Commit 243d524 (user research statement), commit 5a676ce (code smells info), commit
+bbc7535 (EduLint notes)
 
 ### Jack Mills (4698717)
 
-- Contribution:
-- Evidence:
+- Contribution: Research into Tree-Sitter and development of example implementations for code smell features. Ranking of identified code smells by easy-of-implementations
+- Evidence: Example impelmentatins: Commit 5932e334da57db7f0e5dc2392ec022b835278c26, Code smells ranked: Commit f7acfc32a629548495fe6e343455cd1675c16844
 
 ## Completed Issues or Tasks
-- Issue #21
-
-## Key Decisions
-
-
-## Problems or Risks
-
-
-## Next Steps
+- [Issue #14](https://github.com/Studio3Build-2026s2/team-48-the-bears/issues/14)
+- [Issue #18](https://github.com/Studio3Build-2026s2/team-48-the-bears/issues/18)
 
 
