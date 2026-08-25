@@ -12,28 +12,44 @@ The team worked on developing a plan to allow for the construction of the MVP
 - Created PR #24 to address Issue #20
 - Code found on branch: `interface_proposal`
 
-### [Student Name]
+### Cyrus Forudi (s4804301)
+
+- Contribution: Analysis of alternative solutions - issue #17
+- Evidence:
+- Branch `web_guis`
+
+### William Kelly (s4882158)
+
+- Contribution: Issue #21
+- Evidence:
+- Branch `22-ConceptUIResearch`
+
+### Jordan Cole (s4802720)
 
 - Contribution:
 - Evidence:
-- Related issue, commit, pull request, design file, test, or document:
+
+### Harrison White (s4885769)
+
+- Contribution: User research statement - Issue 16
+- Evidence:
+- Commit 243d524
+
+### Jack Mills (4698717)
+
+- Contribution:
+- Evidence:
+
 
 ## Completed Issues or Tasks
-
-- [Issue or task link]
-- [Issue or task link]
+- Issue #21
 
 ## Key Decisions
 
-- Decision 1
-- Decision 2
 
 ## Problems or Risks
 
-- Problem 1
-- Problem 2
 
 ## Next Steps
 
-- Next step 1
-- Next step 2
+
