@@ -36,8 +36,13 @@ Branch `22-ConceptUIResearch` (merged into `main`)
 
 ### Jordan Cole (s4802720)
 
-- Contribution:
-- Evidence:
+Contribution:
+- Researched AST for analysis
+- Create survey
+
+Evidence:
+- [Issue #22](https://github.com/Studio3Build-2026s2/team-48-the-bears/issues/22)
+- [Issue #27](https://github.com/Studio3Build-2026s2/team-48-the-bears/issues/27)
 
 ### Harrison White (s4885769)
 
