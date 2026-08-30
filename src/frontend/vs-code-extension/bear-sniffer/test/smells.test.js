@@ -7,23 +7,25 @@ suite('Smell analyser', () => {
 		assert.deepStrictEqual(analyze(), []);
 	});
 
-	test('flags long lines, var, TODOs, and duplicates', () => {
+	test('flags a few Python smells', () => {
 		const userCode = [
-			'var count = 1;',
-			'const ok = true;',
-			'const tooLong = "' + 'x'.repeat(120) + '";',
-			'// TODO: finish this',
-			'repeat();',
-			'repeat();',
+			'def append_item(item, items=[]):',
+			'    try:',
+			'        value = item',
+			'    except:',
+			'        value = None',
+			'    if value == None:',
+			'        return items',
+			'    items.append(value)',
+			'    return items',
 		].join('\n');
 
 		const smells = analyze(userCode);
 		const messages = smells.map((smell) => smell.message);
 
-		assert.ok(messages.includes('Use of var'));
-		assert.ok(messages.includes('Long line'));
-		assert.ok(messages.includes('Unresolved TODO or FIXME'));
-		assert.ok(messages.includes('Duplicated line'));
+		assert.ok(messages.includes('Mutable default argument'));
+		assert.ok(messages.includes('Bare except'));
+		assert.ok(messages.includes('Comparison to None'));
 		assert.ok(smells.every((smell) => Number.isInteger(smell.line) && smell.line >= 1));
 		assert.ok(smells.every((smell) => smell.suggestion.length > 0));
 	});
