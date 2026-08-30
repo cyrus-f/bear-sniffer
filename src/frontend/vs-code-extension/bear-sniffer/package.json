@@ -3,6 +3,7 @@
   "displayName": "bear-sniffer",
   "description": "A static analysis tool for education which identifies code smells",
   "version": "0.0.1",
+  "publisher": "The Bears - Team 48",
   "engines": {
     "vscode": "^1.134.0"
   },
@@ -13,8 +14,9 @@
   "main": "./extension.js",
   "contributes": {
     "commands": [{
-      "command": "bear-sniffer.helloWorld",
-      "title": "Hello World"
+      "command": "bear-sniffer.readActiveWindow",
+      "title": "Read Active Window",
+      "description": "Read the active window and extract the code"
     }]
   },
   "scripts": {
