@@ -1,0 +1,7 @@
+node_modules
+.vscode-test/
+*.vsix
+.env
+
+# dont't ignore as we need this for local testing
+!/.vscode

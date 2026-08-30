@@ -1,0 +1,39 @@
+{
+  "name": "bear-sniffer",
+  "displayName": "bear-sniffer",
+  "description": "A static analysis tool for education which identifies code smells",
+  "version": "0.0.1",
+  "publisher": "The Bears - Team 48",
+  "engines": {
+    "vscode": "^1.134.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [{
+      "command": "bear-sniffer.readActiveWindow",
+      "title": "Bear Sniff",
+      "description": "Read the active window and extract the code"
+    }]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.134.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "eslint": "^10.5.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
