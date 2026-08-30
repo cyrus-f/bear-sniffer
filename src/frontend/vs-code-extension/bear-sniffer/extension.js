@@ -25,7 +25,8 @@ function activate(context) {
 		}
 
 		const userCode = editor.document.getText();
-		vscode.window.showInformationMessage(userCode);
+		vscode.window.showInformationMessage("userCode successfully extracted: \n" + userCode);
+		console.log("userCode successfully extracted: \n", userCode);
 	});
 
 	context.subscriptions.push(disposable);
