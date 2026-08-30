@@ -15,7 +15,7 @@
   "contributes": {
     "commands": [{
       "command": "bear-sniffer.readActiveWindow",
-      "title": "Read Active Window",
+      "title": "Bear Sniff",
       "description": "Read the active window and extract the code"
     }]
   },
