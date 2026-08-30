@@ -1,22 +1,17 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 const vscode = require('vscode');
-
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
+const { analyze } = require('./smells');
+const { showSmellPanel } = require('./webviewPanel');
+const { publishDiagnostics } = require('./diagnostics');
 
 /**
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
-
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
 	console.log('Congratulations, your extension "bear-sniffer" is now active!');
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with  registerCommand
-	// The commandId parameter must match the command field in package.json
+	const diagnosticCollection = vscode.languages.createDiagnosticCollection('bear-sniffer');
+	context.subscriptions.push(diagnosticCollection);
+
 	const disposable = vscode.commands.registerCommand('bear-sniffer.readActiveWindow', function () {
 		const editor = vscode.window.activeTextEditor;
 		if (!editor) {
@@ -24,18 +19,20 @@ function activate(context) {
 			return;
 		}
 
-		const userCode = editor.document.getText();
-		vscode.window.showInformationMessage("userCode successfully extracted: \n" + userCode);
-		console.log("userCode successfully extracted: \n", userCode);
+		const document = editor.document;
+		const userCode = document.getText();
+		const smells = analyze(userCode);
+
+		publishDiagnostics(diagnosticCollection, document, smells);
+		showSmellPanel(context, document, smells);
 	});
 
 	context.subscriptions.push(disposable);
 }
 
-// This method is called when your extension is deactivated
 function deactivate() {}
 
 module.exports = {
 	activate,
-	deactivate
-}
+	deactivate,
+};
