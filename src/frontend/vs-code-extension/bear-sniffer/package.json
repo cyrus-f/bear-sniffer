@@ -3,7 +3,7 @@
   "displayName": "bear-sniffer",
   "description": "A static analysis tool for education which identifies code smells",
   "version": "0.0.1",
-  "publisher": "The Bears - Team 48",
+  "publisher": "TheBears",
   "engines": {
     "vscode": "^1.134.0"
   },
