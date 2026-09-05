@@ -1,0 +1,88 @@
+:root {
+	color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	padding: 16px;
+	font-family: var(--vscode-font-family);
+	font-size: var(--vscode-font-size);
+	color: var(--vscode-foreground);
+	background: var(--vscode-editor-background);
+}
+
+h1 {
+	margin: 0 0 4px;
+	font-size: 1.1rem;
+}
+
+.meta {
+	margin: 0 0 16px;
+	opacity: 0.8;
+}
+
+.card {
+	border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border));
+	border-radius: 6px;
+	margin-bottom: 8px;
+	background: var(--vscode-sideBar-background);
+}
+
+.card.warning {
+	border-left: 3px solid var(--vscode-editorWarning-foreground, #d19a66);
+}
+
+.card.information {
+	border-left: 3px solid var(--vscode-editorInfo-foreground, #61afef);
+}
+
+summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	cursor: pointer;
+	list-style: none;
+}
+
+summary::-webkit-details-marker {
+	display: none;
+}
+
+.badge {
+	text-transform: uppercase;
+	font-size: 0.7rem;
+	letter-spacing: 0.04em;
+	opacity: 0.8;
+}
+
+.title {
+	flex: 1;
+	font-weight: 600;
+}
+
+.goto {
+	border: 1px solid var(--vscode-button-border, transparent);
+	background: var(--vscode-button-secondaryBackground);
+	color: var(--vscode-button-secondaryForeground);
+	border-radius: 4px;
+	padding: 2px 8px;
+	cursor: pointer;
+	font: inherit;
+}
+
+.suggestion {
+	margin: 0;
+	padding: 0 12px 12px 12px;
+	line-height: 1.45;
+}
+
+.empty {
+	opacity: 0.8;
+}

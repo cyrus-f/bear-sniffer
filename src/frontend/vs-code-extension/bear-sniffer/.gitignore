@@ -2,6 +2,7 @@ node_modules
 .vscode-test/
 *.vsix
 .env
+webview-ui/dist
 
 # dont't ignore as we need this for local testing
 !/.vscode

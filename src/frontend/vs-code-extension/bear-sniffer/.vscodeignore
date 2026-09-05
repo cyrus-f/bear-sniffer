@@ -8,3 +8,6 @@ vsc-extension-quickstart.md
 **/*.map
 **/eslint.config.mjs
 **/.vscode-test.*
+webview-ui/**
+!webview-ui/dist/**
+webview-ui/dist/**/*.map

@@ -1,6 +1,8 @@
 import globals from "globals";
 
 export default [{
+    ignores: ["webview-ui/**"],
+}, {
     files: ["**/*.js"],
     languageOptions: {
         globals: {
