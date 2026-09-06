@@ -13,11 +13,13 @@
   "activationEvents": [],
   "main": "./extension.js",
   "contributes": {
-    "commands": [{
-      "command": "bear-sniffer.readActiveWindow",
-      "title": "Bear Sniff",
-      "description": "Read the active window and extract the code"
-    }]
+    "commands": [
+      {
+        "command": "bear-sniffer.readActiveWindow",
+        "title": "Bear Sniff",
+        "description": "Read the active window and extract the code"
+      }
+    ]
   },
   "scripts": {
     "lint": "eslint .",
@@ -25,15 +27,25 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.134.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "24.x",
-    "eslint": "^10.5.0",
+    "@types/vscode": "^1.134.0",
     "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0"
   },
   "overrides": {
     "diff": "^8.0.4",
     "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-python": "^0.25.0"
+  },
+  "allowScripts": {
+    "tree-sitter@0.25.1": true,
+    "tree-sitter-javascript@0.25.0": true,
+    "tree-sitter-python@0.25.0": true
   }
 }
