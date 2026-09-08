@@ -34,33 +34,30 @@ function find(rootNode) {
             continue;
         }
 
-        const startRows = match.captures.map(c => c.node.startPosition.row);
-        const endRows = match.captures.map(c => c.node.endPosition.row);
-        const startLine = Math.min(...startRows) + 1; // +1 since rows are 0-indexed
-        const endLine = Math.max(...endRows) + 1;
+        const startLine = match.captures[0].node.startPosition;
+        const endLine = match.captures[1].node.endPosition;
 
         // disabling for now to test integrating with exsting logic
-        //issues.push(
-        //    {
-        //        smellID: 0,
-        //        severity: "warning"
-        //        lineNumberStart: startLine,
-        //        lineNumberEnd: endLine,
-        //        // added to work with existing code that dosen't follow spec. should be removed later
-        //        line: startLine,
-        //        description: "Instead of writing `for i in range(len(iterator)):` it is better to write `for i,x enumerate(iterator):"
-        //    }
-        //) 
+        issues.push(
+            {
+                smellName: "Redundant for loop indexing",
+                severity: "warning",
+                startPosition: startLine,
+                endPosition: endLine,
+                // added to work with existing code that dosen't follow spec. should be removed later
+                description: "Instead of writing `for i in range(len(iterator)):` it is better to write `for i,x enumerate(iterator):"
+            }
+        ) 
 
         // {{ line: number, message: string, suggestion: string, severity: string }[]} smells
-        issues.push(
-                {
-                    line: startLine,
-                    message: "Instead of writing `for i in range(len(iterator)):` it is better to write `for i,x enumerate(iterator):",
-                    suggestion: "get good",
-                    severity: "warning"
-                }
-        );
+        // issues.push(
+        //         {
+        //             line: startLine,
+        //             message: "Instead of writing `for i in range(len(iterator)):` it is better to write `for i,x enumerate(iterator):",
+        //             suggestion: "get good",
+        //             severity: "warning"
+        //         }
+        // );
     }
         
 

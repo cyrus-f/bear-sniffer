@@ -1,11 +1,9 @@
 const Parser = require('tree-sitter')
 const Python = require('tree-sitter-python');
 
-const SMELL_ID_OFFSET = 0;
-
 const { Query, QueryCursor } = Parser;
 
-const QUERY = [`
+const QUERY = `
 (if_statement
     condition: (_)
     consequence: (block
@@ -40,27 +38,27 @@ const QUERY = [`
     ))@if
     .
     (return_statement (true))@return)
-`]
+`
 
 const find = (ast) => {
-    let query = new Query(Python, QUERY[0]);
+    let query = new Query(Python, QUERY);
     const captures = query.matches(ast);
     var packet = [];
     for (capture of captures) {
         console.log(capture);
 
         // disabling for now to test integrating with exsting logic
-        //packet.push({
-        //    "smellID": SMELL_ID_OFFSET + (capture.pattern % 2),
-        //    // "severity": - set in frontend? captured from where?
-        //    "line_number_start": capture.captures[0].node.startPosition.row + 1,
-        //    "line_number_end": capture.captures[1].node.endPosition.row + 1,
-        //    "description": "The use of an \"if" +
-        //        (capture.pattern < 2 ? " else" : "") +
-        //        "\" block where the different branches return a boolean is redundant. " +
-        //        "Concider simplifying to `return " +
-        //        (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`")
-        //});
+        packet.push({
+            "smellID": "Redundant if statement",
+            "severity": "warning", // - set in frontend? captured from where?
+            "startPosition": capture.captures[0].node.startPosition,
+            "endPosition": capture.captures[1].node.endPosition,
+            "description": "The use of an \"if" +
+                (capture.pattern < 2 ? " else" : "") +
+                "\" block where the different branches return a boolean is redundant. " +
+                "Concider simplifying to `return " +
+                (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`")
+        });
 
         const message = "The use of an \"if" +
                 (capture.pattern < 2 ? " else" : "") +
