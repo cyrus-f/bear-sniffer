@@ -18,10 +18,14 @@ function findErrors(buffer) {
     var errors = [];
     
     for (lambda of Queries) {
-        errors.push(lambda(tree.rootNode));
+        //errors.push(lambda(tree.rootNode));
+        errors.push.apply(errors, lambda(tree.rootNode))
     }
 
     // tree walking
 
     return errors;
 }
+
+
+module.exports = { findErrors };

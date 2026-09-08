@@ -3,23 +3,23 @@ const Python = require('tree-sitter-python');
 
 const Query = Parser.Query
 
-function find(tree) {
+function find(rootNode) {
+    // query needs some work. Currently I think it matches more than it should
     const QUERY = `
     (for_statement
       left: (identifier) @loop_var
       right: (call
         function: (identifier) @outerFunc
         arguments: (argument_list
-          .
           (call
             function: (identifier) @innerFunc
-          .))))
+          ))))
     `
 
     let issues = []
 
     const query = new Query(Python, QUERY);
-    const matches = query.matches(tree.rootNode);
+    const matches = query.matches(rootNode);
     for (const match of matches) {
         const loopVariable = match.captures.find(c => c.name === 'loop_var');
         const outerFunc = match.captures.find(c => c.name === 'outerFunc');

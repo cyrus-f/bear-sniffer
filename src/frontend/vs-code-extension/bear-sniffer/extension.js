@@ -1,5 +1,5 @@
 const vscode = require('vscode');
-const { analyze } = require('./smells');
+const { findErrors } = require('./finderrors');
 const { showSmellPanel } = require('./webviewPanel');
 const { publishDiagnostics } = require('./diagnostics');
 
@@ -21,7 +21,7 @@ function activate(context) {
 
 		const document = editor.document;
 		const userCode = document.getText();
-		const smells = analyze(userCode);
+		const smells = findErrors(userCode);
 
 		publishDiagnostics(diagnosticCollection, document, smells);
 		showSmellPanel(context, document, smells);

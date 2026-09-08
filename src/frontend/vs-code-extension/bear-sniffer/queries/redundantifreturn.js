@@ -48,21 +48,38 @@ const find = (ast) => {
     var packet = [];
     for (capture of captures) {
         console.log(capture);
-        packet.push({
-            "smellID": SMELL_ID_OFFSET + (capture.pattern % 2),
-            // "severity": - set in frontend? captured from where?
-            "line_number_start": capture.captures[0].node.startPosition.row + 1,
-            "line_number_end": capture.captures[1].node.endPosition.row + 1,
-            "description": "The use of an \"if" +
+
+        // disabling for now to test integrating with exsting logic
+        //packet.push({
+        //    "smellID": SMELL_ID_OFFSET + (capture.pattern % 2),
+        //    // "severity": - set in frontend? captured from where?
+        //    "line_number_start": capture.captures[0].node.startPosition.row + 1,
+        //    "line_number_end": capture.captures[1].node.endPosition.row + 1,
+        //    "description": "The use of an \"if" +
+        //        (capture.pattern < 2 ? " else" : "") +
+        //        "\" block where the different branches return a boolean is redundant. " +
+        //        "Concider simplifying to `return " +
+        //        (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`")
+        //});
+
+        const message = "The use of an \"if" +
                 (capture.pattern < 2 ? " else" : "") +
                 "\" block where the different branches return a boolean is redundant. " +
                 "Concider simplifying to `return " +
-                (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`")
-        });
+                (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`");
+
+        // {{ line: number, message: string, suggestion: string, severity: string }[]} smells
+        packet.push({
+            "line": capture.captures[0].node.startPosition.row + 1,
+            "message": message,
+            "suggesting": "figure it out 4head", 
+            "severity": "warning"
+        })
     }
     console.log(packet);
     return packet;
 }
+
 /*
 def find(ast: ts.Tree, language: ts.Language, problem_system: ps.ProblemSystem):
     for (i, queryString) in enumerate(QUERY):
