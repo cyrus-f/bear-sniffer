@@ -134,25 +134,22 @@ During the session, the facilitator should pay attention to:
 
 - Whether the participant knows what to do after installing the extension.
 - Whether they notice the feedback produced by Bear Sniffer.
-- Whether they understand the term "code smell".
 - Whether they understand what is wrong with the code.
 - Whether they understand why the issue matters.
 - Whether they understand how they could fix the issue.
 - Any parts of the interface they misunderstand.
-- Any points where they hesitate or become stuck.
+- Any points where they become stuck.
 - Questions they ask while using the prototype.
 - Features or information they expect to exist but cannot find.
 - Any feedback or comments they give while using the tool.
 
-The facilitator should take brief notes during or immediately after the session.
+The facilitator should take brief notes during and immediately after the session.
 
 ## 9. Post-Test Survey
 
-After using the prototype, the participant will complete a short survey.
+After using the prototype, the participant will complete a short survey. It will collect both quantitative and qualitative feedback.
 
-The survey will collect both quantitative and qualitative feedback.
-
-Areas that might be worth measuring include:
+Areas worth measuring include:
 
 - Ease of use.
 - Clarity of the feedback.
@@ -161,14 +158,6 @@ Areas that might be worth measuring include:
 - Understanding of how to improve the code.
 - Usefulness of the tool for learning Python.
 - Overall usefulness of the prototype.
-
-The survey should also contain open-ended questions asking:
-
-- What they found useful.
-- What they found confusing.
-- What they think should be improved.
-
-The survey should remain short so that the entire testing process stays within the 15-minute limit.
 
 ## 10. Recording Results
 
