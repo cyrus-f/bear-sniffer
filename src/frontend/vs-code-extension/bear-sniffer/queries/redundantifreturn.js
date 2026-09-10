@@ -60,36 +60,9 @@ const find = (ast) => {
                 (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`")
         });
 
-        const message = "The use of an \"if" +
-                (capture.pattern < 2 ? " else" : "") +
-                "\" block where the different branches return a boolean is redundant. " +
-                "Concider simplifying to `return " +
-                (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`");
-
-        // {{ line: number, message: string, suggestion: string, severity: string }[]} smells
-        packet.push({
-            "line": capture.captures[0].node.startPosition.row + 1,
-            "message": message,
-            "suggesting": "figure it out 4head", 
-            "severity": "warning"
-        })
     }
     console.log(packet);
     return packet;
 }
-
-/*
-def find(ast: ts.Tree, language: ts.Language, problem_system: ps.ProblemSystem):
-    for (i, queryString) in enumerate(QUERY):
-        query = ts.Query(language, queryString)
-        query_cursor = ts.QueryCursor(query)
-        
-        matches = query_cursor.matches(ast.root_node)
-
-        for match in matches:
-            position = (match[1]["if"][0].start_point[0] + 1, match[1]["return"][0].end_point[0] + 1)
-            problem_system.add_error(i % 2, position)
-    return 
-*/
 
 module.exports = find;
