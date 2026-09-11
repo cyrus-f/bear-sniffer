@@ -34,6 +34,10 @@ h1 {
 	background: var(--vscode-sideBar-background);
 }
 
+.card:hover {
+	background: var(--vscode-sideBar-dropBackground);
+}
+
 .card.warning {
 	border-left: 3px solid var(--vscode-editorWarning-foreground, #d19a66);
 }
@@ -57,9 +61,23 @@ summary::-webkit-details-marker {
 
 .badge {
 	text-transform: uppercase;
+	color: var(--vscode-editor-background);
 	font-size: 0.7rem;
 	letter-spacing: 0.04em;
-	opacity: 0.8;
+	font-weight: 400;
+	padding: 6px;
+}
+
+.badge.warning {
+	background: var(--vscode-editorWarning-foreground);
+	border: 1px solid var(--vscode-editorWarning-foreground);
+	border-radius: 8px;
+}
+
+.badge.information {
+	background: var(--vscode-editorInfo-foreground);
+	border: 1px solid var(--vscode-editorInfo-foreground);
+	border-radius: 8px;
 }
 
 .title {

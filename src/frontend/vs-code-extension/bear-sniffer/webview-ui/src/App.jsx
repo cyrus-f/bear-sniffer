@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { vscode } from './vscode.js';
 
+import IssueCardUI from './components/IssueCard.jsx';
+
 function App() {
 	const [smells, setSmells] = useState([]);
 	const [fileLabel, setFileLabel] = useState('');
@@ -39,28 +41,7 @@ function App() {
 				</p>
 			) : (
 				smells.map((smell, index) => (
-					<details
-						key={`${smell.line}-${smell.message}-${index}`}
-						className={`card ${smell.severity || ''}`}
-						onClick={() => goToLine(smell.line)}
-					>
-						<summary>
-							<span className="badge">{smell.severity}</span>
-							<span className="title">{smell.message}</span>
-							<button
-								type="button"
-								className="goto"
-								onClick={(event) => {
-									event.preventDefault();
-									event.stopPropagation();
-									goToLine(smell.line);
-								}}
-							>
-								Line {smell.line}
-							</button>
-						</summary>
-						<p className="suggestion">{smell.suggestion}</p>
-					</details>
+					<IssueCardUI index={index} smellInfo={smell} />
 				))
 			)}
 		</main>
