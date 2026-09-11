@@ -1,6 +1,6 @@
 # Code Smell Metadata
 
-Note that each heading below is the `smellName`, `{{...}}` marks text that needs to be filled in dynamically.
+Note that each heading below is the `smellName`, and `{{...}}` marks text that needs to be filled in dynamically.
 
 ## Redundant Boolean Return
 
@@ -88,13 +88,13 @@ In which `value` is the actual compared expression. Also note that the same rule
 
 **description:** This function contains {{count}} {{unit}}, exceeding the configured limit of {{limit}}. Consider moving separate tasks into smaller functions.
 
-Fill in the measured `{{count}}`, the detector's `{{unit}}` (lines or statements), and its configured `{{limit}}`. Not sure if the unit is fixed/hardcoded or not. If it is, just manually replace it in the string above.
+Fill in the measured `{{count}}`, the `{{unit}}` (lines or statements), and its configured `{{limit}}`. Not sure if the unit is fixed/hardcoded or not. If it is, just manually replace it in the string above.
 
 ## Broad/Swallowed Exceptions
 
 **severity:** `major`
 
-Choose the first matching case:
+Choose the FIRST matching case:
 
 | Context | Description |
 | --- | --- |
