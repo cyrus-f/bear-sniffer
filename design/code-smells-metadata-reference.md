@@ -35,13 +35,15 @@ Replace `condition` with the actual condition expression.
 
 ## Unnecessary Global State
 
-**severity:** `major`
+**severity:** `critical`
 
 **description:** This function depends on shared global state, which can make its behaviour harder to predict and test. Consider passing values as arguments and returning results.
 
+Note that the description above is written assuming MUTABLE global state.
+
 ## Mutable Default Arguments
 
-**severity:** `major`
+**severity:** `critical`
 
 **description:** This mutable default is shared between calls, so changes can affect later calls. Consider using `None` as the default and creating a fresh value inside the function.
 
