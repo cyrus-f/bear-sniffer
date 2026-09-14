@@ -21,19 +21,20 @@ function IssueItem({ smellInfo }) {
       className={[
         "border-t-2 border-[var(--vscode-widget-border)]",
         "last:border-b-2",
-        "hover:bg-[var(--vscode-sideBar-dropBackground)]",
       ].join(" ")}
       style={{ fontSize: "1.2em" }}
-      onClick={() => setMoreInfoShowing(!isMoreInfoShowing)}
     >
       <div className={`pl-2 m-1 ${severityBorder[smell.severity] || ''}`}>
-        <div className="flex flex-row justify-between items-center">
+        <div
+          className="flex flex-row justify-between items-center hover:bg-[var(--vscode-sideBar-dropBackground)]"
+          onClick={() => setMoreInfoShowing(!isMoreInfoShowing)}
+        >
           <div className="flex flex-row gap-2">
               <p className="">Line {smell.line}:</p>
               <p className="title">{smell.message}</p>
           </div>
           <div className="pr-1">
-            {isSuggestionShowing ? (
+            {isMoreInfoShowing ? (
                 <ChevronDoubleDownIcon className="h-5 w-5 text-[var(--vscode-icon-foreground)]"/>
             ) : (
                 <ChevronDoubleLeftIcon className="h-5 w-5 text-[var(--vscode-icon-foreground)]"/>
@@ -42,7 +43,7 @@ function IssueItem({ smellInfo }) {
         </div>
 
         {isMoreInfoShowing && smell.description && (
-          <div className="pl-3 pt-3 text-[var(--vscode-descriptionForeground)]">
+          <div className="p-3 text-[var(--vscode-editor-foreground)]">
             <p className="leading-6">
               {smell.description}
             </p>
