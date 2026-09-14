@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { ChevronDoubleLeftIcon, ChevronDoubleDownIcon } from "@heroicons/react/16/solid"; 
 
+/**
+ * DEV NOTE: Change smell information to match proper JSON
+ *
+ * 
+ * @param {*} param0 
+ * @returns 
+ */
 function IssueItem({ smellInfo }) {
 
   const [smell, setSmell] = useState(smellInfo);
