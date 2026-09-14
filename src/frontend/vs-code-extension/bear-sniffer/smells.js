@@ -22,7 +22,7 @@ function analyze(userCode) {
 			smells.push({
 				line,
 				message: 'Bare except',
-				suggestion: 'Catch a specific exception type (for example except ValueError) so real bugs are not swallowed.',
+				description: 'Catch a specific exception type (for example except ValueError) so real bugs are not swallowed.',
 				severity: 'minor',
 			});
 		}
@@ -31,7 +31,7 @@ function analyze(userCode) {
 			smells.push({
 				line,
 				message: 'Mutable default argument',
-				suggestion: 'Use None as the default and create a new list or dict inside the function. Mutable defaults are shared across calls.',
+				description: 'Use None as the default and create a new list or dict inside the function. Mutable defaults are shared across calls.',
 				severity: 'major',
 			});
 		}
@@ -40,7 +40,7 @@ function analyze(userCode) {
 			smells.push({
 				line,
 				message: 'Comparison to None',
-				suggestion: 'Write `is None` or `is not None` instead of `== None`. Identity is the usual check for None.',
+				description: 'Write `is None` or `is not None` instead of `== None`. Identity is the usual check for None.',
 				severity: 'critical',
 			});
 		}
