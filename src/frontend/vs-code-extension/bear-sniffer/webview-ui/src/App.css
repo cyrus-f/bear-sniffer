@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
 	color-scheme: light dark;
 }
@@ -44,6 +46,30 @@ h1 {
 
 .card.information {
 	border-left: 3px solid var(--vscode-editorInfo-foreground, #61afef);
+}
+
+.issueItem {
+	border-top: 2px solid var(--vscode-widget-border);
+}
+
+.issueItem:hover {
+	background: var(--vscode-sideBar-dropBackground);
+}
+
+.issueItem:last-child {
+	border-bottom: 2px solid var(--vscode-widget-border);
+}
+
+.critical{
+	border-left: 4px solid var(--vscode-editorError-foreground);
+}
+
+.major {
+	border-left: 4px solid var(--vscode-editorWarning-foreground);
+}
+
+.minor {
+	border-left: 4px solid var(--vscode-editorInfo-foreground);
 }
 
 summary {

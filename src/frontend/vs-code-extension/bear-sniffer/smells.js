@@ -23,7 +23,7 @@ function analyze(userCode) {
 				line,
 				message: 'Bare except',
 				suggestion: 'Catch a specific exception type (for example except ValueError) so real bugs are not swallowed.',
-				severity: 'warning',
+				severity: 'minor',
 			});
 		}
 
@@ -32,7 +32,7 @@ function analyze(userCode) {
 				line,
 				message: 'Mutable default argument',
 				suggestion: 'Use None as the default and create a new list or dict inside the function. Mutable defaults are shared across calls.',
-				severity: 'warning',
+				severity: 'major',
 			});
 		}
 
@@ -41,7 +41,7 @@ function analyze(userCode) {
 				line,
 				message: 'Comparison to None',
 				suggestion: 'Write `is None` or `is not None` instead of `== None`. Identity is the usual check for None.',
-				severity: 'information',
+				severity: 'critical',
 			});
 		}
 	}

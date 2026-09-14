@@ -34,10 +34,17 @@ function getHtml(webview, extensionUri) {
 		`font-src ${webview.cspSource}`,
 	].join('; ');
 
+	const codiconsUri = webview.asWebviewUri(
+		vscode.Uri.joinPath(extensionUri, 'node_modules', '@vscode', 'codicons', 'dist', 'codicon.css')
+	);
+	console.log(codiconsUri.toString);
+
 	let html = fs.readFileSync(indexPath, 'utf8');
 	html = html.replace(
 		'<head>',
-		`<head>\n\t\t<meta http-equiv="Content-Security-Policy" content="${csp}">`
+		`<head>
+		<meta http-equiv="Content-Security-Policy" content="${csp}">
+		<link rel="stylesheet" href="${codiconsUri}"></link>`
 	);
 	html = html.replace(/(src|href)="(\.\/[^"]+)"/g, (_match, attr, src) => {
 		const assetPath = src.replace(/^\.\//, '');
@@ -88,7 +95,6 @@ function showSmellPanel(context, document, smells) {
 	};
 
 	if (!panel) {
-		const distRoot = vscode.Uri.joinPath(context.extensionUri, 'webview-ui', 'dist');
 		panel = vscode.window.createWebviewPanel(
 			'bearSniffer',
 			'Bear Sniffer',
@@ -96,7 +102,10 @@ function showSmellPanel(context, document, smells) {
 			{
 				enableScripts: true,
 				retainContextWhenHidden: true,
-				localResourceRoots: [distRoot],
+				localResourceRoots: [
+					vscode.Uri.file(path.join(context.extensionPath, 'webview-ui', 'dist')),
+					vscode.Uri.file(path.join(context.extensionPath, 'node_modules', '@vscode', 'codicons', 'dist'))
+				],
 			}
 		);
 

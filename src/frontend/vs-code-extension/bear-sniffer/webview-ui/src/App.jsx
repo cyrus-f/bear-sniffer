@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { vscode } from './vscode.js';
 
-import IssueCardUI from './components/IssueCard.jsx';
+import IssueItem from './components/IssueItem.jsx';
 
 function App() {
 	const [smells, setSmells] = useState([]);
@@ -41,7 +41,7 @@ function App() {
 				</p>
 			) : (
 				smells.map((smell, index) => (
-					<IssueCardUI index={index} smellInfo={smell} />
+					<IssueItem index={index} smellInfo={smell} />
 				))
 			)}
 		</main>

@@ -13,11 +13,13 @@
   "activationEvents": [],
   "main": "./extension.js",
   "contributes": {
-    "commands": [{
-      "command": "bear-sniffer.readActiveWindow",
-      "title": "Bear Sniff",
-      "description": "Read the active window and extract the code"
-    }]
+    "commands": [
+      {
+        "command": "bear-sniffer.readActiveWindow",
+        "title": "Bear Sniff",
+        "description": "Read the active window and extract the code"
+      }
+    ]
   },
   "scripts": {
     "lint": "eslint .",
@@ -26,15 +28,21 @@
     "build:webview": "npm --prefix webview-ui run build"
   },
   "devDependencies": {
-    "@types/vscode": "^1.134.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "24.x",
-    "eslint": "^10.5.0",
+    "@types/vscode": "^1.134.0",
     "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "tailwindcss": "^4.3.3"
   },
   "overrides": {
     "diff": "^8.0.4",
     "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vscode/codicons": "^0.0.46-24"
   }
 }
