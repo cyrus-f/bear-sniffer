@@ -32,7 +32,7 @@ function IssueItem({ smellInfo }) {
               <p className="">Line {smell.line}:</p>
               <p className="title">{smell.message}</p>
           </div>
-          <div className="pr-2">
+          <div className="pr-1">
             {isSuggestionShowing ? (
                 <ChevronDoubleDownIcon className="h-5 w-5 text-[var(--vscode-icon-foreground)]"/>
             ) : (
