@@ -56,7 +56,7 @@ Team members may also recruit suitable participants through their personal conne
 
 When recruiting participants, they will be told beforehand that:
 
-- The test will take no more than 15 minutes.
+- The test will take no more than 10 minutes.
 - They will need to bring their own laptop.
 - They should have VS Code installed.
 - They should have at least one Python file they have written previously that they are comfortable using during the test.
@@ -83,7 +83,7 @@ Only one team member should facilitate each test. This reduces the chance of mak
 
 The participant will use **their own laptop** and their own previously written Python code. Using their own code should make the test closer to how they could realistically use the tool outside of the evaluation.
 
-Each testing session must take **no more than 15 minutes**. A timer should be used to ensure sessions remain within this limit.
+Each testing session must take **no more than 10 minutes**. A timer should be used to ensure sessions remain within this limit.
 
 ## 7. Testing Procedure
 
