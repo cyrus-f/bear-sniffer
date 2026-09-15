@@ -18,7 +18,7 @@ QUERY = `
 
 function addPacket(start, last, end, packets) {
     packets.push({
-        "smellID": "Avoidable Nested Conditionals",
+        "smellName": "Avoidable Nested Conditionals",
         "severity": "minor",
         "startPosition": start,
         "endPosition": { row: last.row + 1, column: end.column },
