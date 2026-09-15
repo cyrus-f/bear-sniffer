@@ -50,7 +50,9 @@ module.exports = (ast) => {
             prev_last_start = capture.captures[0].node.startPosition;
         }
     }
-    addPacket(prev_start, prev_last_start, prev_end, packet);
+    if (prev_start != null) {
+        addPacket(prev_start, prev_last_start, prev_end, packet);
+    }
     
     return packet;
 }
