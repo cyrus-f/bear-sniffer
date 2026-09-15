@@ -21,7 +21,7 @@ function toDiagnosticSeverity(severity) {
  */
 function publishDiagnostics(collection, document, smells) {
 	const diagnostics = smells.map((smell) => {
-		const line = Math.max(0, Math.min(smell.line - 1, document.lineCount - 1));
+		const line = Math.max(0, Math.min(smell.startPosition.row - 1, document.lineCount - 1));
 		const range = document.lineAt(line).range;
 		const diagnostic = new vscode.Diagnostic(
 			range,
