@@ -45,7 +45,7 @@ const find = (ast) => {
     const captures = query.matches(ast);
     var packet = [];
     for (capture of captures) {
-        console.log(capture);
+        // console.log(capture);
 
         // disabling for now to test integrating with exsting logic
         packet.push({
@@ -61,7 +61,7 @@ const find = (ast) => {
         });
 
     }
-    console.log(packet);
+    // console.log(packet);
     return packet;
 }
 
