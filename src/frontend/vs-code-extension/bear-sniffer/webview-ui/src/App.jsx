@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { vscode } from './vscode.js';
 
 import IssueItem from './components/IssueItem.jsx';
+import IssueFilter from './components/IssueFilter.jsx';
 
 function App() {
 	const [smells, setSmells] = useState([]);
@@ -30,19 +31,17 @@ function App() {
 
 	return (
 		<main>
-			<h1>Bear Sniffer</h1>
-			<p className="meta">
-				{smells.length} smell{smells.length === 1 ? '' : 's'}
-				{fileLabel ? ` in ${fileLabel}` : ''}
-			</p>
 			{smells.length === 0 ? (
 				<p className="empty">
 					{fileLabel ? `No code smells found in ${fileLabel}.` : 'Run Bear Sniff to analyse the active Python file.'}
 				</p>
 			) : (
-				smells.map((smell, index) => (
-					<IssueItem index={index} smellInfo={smell} />
-				))
+				<div className="flex flex-col gap-1">
+					<IssueFilter />
+					{smells.map((smell, index) => (
+						<IssueItem index={index} smellInfo={smell} />
+					))}
+				</div>
 			)}
 		</main>
 	);
