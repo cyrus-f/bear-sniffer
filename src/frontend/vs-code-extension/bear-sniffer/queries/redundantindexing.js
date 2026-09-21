@@ -48,16 +48,6 @@ function find(rootNode) {
                 description: "Instead of writing `for i in range(len(iterator)):` it is better to write `for i,x enumerate(iterator):"
             }
         ) 
-
-        // {{ line: number, message: string, suggestion: string, severity: string }[]} smells
-        // issues.push(
-        //         {
-        //             line: startLine,
-        //             message: "Instead of writing `for i in range(len(iterator)):` it is better to write `for i,x enumerate(iterator):",
-        //             suggestion: "get good",
-        //             severity: "warning"
-        //         }
-        // );
     }
         
 

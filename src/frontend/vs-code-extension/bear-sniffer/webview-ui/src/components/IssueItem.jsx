@@ -37,8 +37,8 @@ function IssueItem({ smellInfo }) {
           onClick={() => setMoreInfoShowing(!isMoreInfoShowing)}
         >
           <div className="flex flex-row gap-2">
-              <p className="">Line {smell.line}:</p>
-              <p className="title">{smell.message}</p>
+              <p className="">Line {smell.startPosition.row}:</p>
+              <p className="title">{smell.smellName}</p>
           </div>
           <div className="pr-1">
             {isMoreInfoShowing ? (

@@ -3,6 +3,7 @@ node_modules
 *.vsix
 .env
 webview-ui/dist
+package-lock.json
 
 # dont't ignore as we need this for local testing
 !/.vscode
