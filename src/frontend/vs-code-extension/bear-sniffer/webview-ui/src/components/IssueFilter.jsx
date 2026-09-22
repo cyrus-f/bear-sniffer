@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function IssueFilter({ severityFilterCallback, smellFilterCallback }) {
+function IssueFilter({ severityFilterCallback }) {
 
   const ON = true
   const OFF = false
