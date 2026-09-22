@@ -50,7 +50,7 @@ const find = (ast) => {
         // disabling for now to test integrating with exsting logic
         packet.push({
             "smellName": "Redundant if statement",
-            "severity": "warning", // - set in frontend? captured from where?
+            "severity": "minor", // - set in frontend? captured from where?
             "startPosition": {
                 "column": capture.captures[0].node.startPosition.column + 1,
                 "row": capture.captures[0].node.startPosition.row + 1
