@@ -17,7 +17,12 @@
       {
         "command": "bear-sniffer.readActiveWindow",
         "title": "Bear Sniff",
-        "description": "Read the active window and extract the code"
+        "description": "Read the active window and extract the code",
+        "icon": {
+          "light": "images/Bear Sniffer Logo.png",
+          "dark": "images/Bear Sniffer Logo.png"
+        }
+
       }
     ]
   },
