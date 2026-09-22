@@ -30,7 +30,7 @@ function find(rootNode) {
         }
         var currentChain = chains.at(-1);
         const isChild = (currentChain !== undefined &&
-                ifNode.parent === currentChain.endNode.childForFieldName("consequence"));
+            ifNode.parent.id === currentChain.endNode.childForFieldName("consequence").id);
         if (isChild) {
             // continue existing chain
             currentChain.numNodes++;
@@ -38,7 +38,7 @@ function find(rootNode) {
         } else {
             // create new chain
             chains.push({
-                length: 1,
+                numNodes: 1,
                 startNode: ifNode,
                 endNode: ifNode
             });
@@ -55,9 +55,11 @@ function find(rootNode) {
             row: chain.startNode.startPosition.row + 1
         };
 
+        const colon = chain.endNode.children.find(node => node.type === ":");
+        const endNode = (colon) ? colon : chain.endNode;
         const end = {
-            column: chain.endNode.endPosition.column + 1,
-            row: chain.endNode.endPosition.row + 1
+            column: endNode.endPosition.column + 1,
+            row: endNode.endPosition.row + 1
         }
 
         // all values just decided here. not consistent with other places, if is defined elsewhere
@@ -70,7 +72,7 @@ function find(rootNode) {
         });
     }
     
-    return issues
+    return issues;
 }
 
 module.exports = find;
