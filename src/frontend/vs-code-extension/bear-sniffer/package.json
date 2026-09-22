@@ -25,7 +25,7 @@
     "lint": "eslint .",
     "pretest": "npm run lint",
     "test": "vscode-test",
-    "build:webview": "npm --prefix webview-ui run build"
+    "build:webview": "npm run build --prefix webview-ui"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
