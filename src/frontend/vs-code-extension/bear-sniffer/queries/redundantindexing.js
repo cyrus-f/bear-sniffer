@@ -41,7 +41,7 @@ function find(rootNode) {
         issues.push(
             {
                 smellName: "Redundant for loop indexing",
-                severity: "warning",
+                severity: "minor",
                 startPosition: startLine,
                 endPosition: endLine,
                 // added to work with existing code that dosen't follow spec. should be removed later
