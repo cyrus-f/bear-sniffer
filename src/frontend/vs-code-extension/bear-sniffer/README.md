@@ -1,7 +1,5 @@
 # Bear Sniffer
 
-<!-- ![Bear Sniffer Logo](<Bear Sniffer Logo.png>) -->
-
 An extension for Sniffing out code smells like a Bear.
 
 Helps improve your code quality by finding common code smells. Designed specifically for Python.
@@ -20,7 +18,6 @@ Detect code smells in the current Python file and explains them.
 
 1. Open the python file you want to sniff
 2. Hit `CTRL + SHIFT + P` (or MacOS: `CMD SHIFT P`) or go to the search bar and type ">"
-   ![bear-sniff-image](<images/Bear Sniff.png>)
 3. Search for "Bear Sniff" and select it
 4. Repeat steps 2-3 each time you make changes to the file
 
