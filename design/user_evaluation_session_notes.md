@@ -1,7 +1,16 @@
 # User Evaluation Session Notes
 
 ## Participant ID 0
-N/A
+
+- used their own laptop
+- opened csse1001 assignments and other python code etc
+- had mostly positive feedback
+- we should add to the docs: press “enable extension” before use
+- doesnt work in restricted mode vscode
+- hover diagnostic just says undefined no info ☹️
+- check whether colours change based on severity in underline
+- potential to make a command line tool
+- happy with rerunning the command with ctrl shift p not intense demand for refresh button
 
 ## Participant ID 1
 - It was a little awkward, they just pulled open a file from their old CSSE1001 assignment and it didn't show any code issues.
