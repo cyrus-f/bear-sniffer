@@ -14,6 +14,25 @@
   "activationEvents": [],
   "main": "./extension.js",
   "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "bear-sniffer",
+          "title": "Bear Sniffer",
+          "icon": "resources/bear-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "bear-sniffer": [
+          {
+            "id": "BearSnifferId",
+            "name": "Bear Sniffer",
+            "type": "webview",
+            "icon": "resources/bear-icon.svg"
+          }
+      ]
+    },
     "commands": [
       {
         "command": "bear-sniffer.readActiveWindow",

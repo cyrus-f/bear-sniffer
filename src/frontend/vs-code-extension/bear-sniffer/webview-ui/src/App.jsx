@@ -3,14 +3,20 @@ import { vscode } from './vscode.js';
 
 import IssueItem from './components/IssueItem.jsx';
 import IssueFilter from './components/IssueFilter.jsx';
+import Severity from "./resources/Severity.js";
 
 function App() {
 	const [allSmells, setAllSmells] = useState([]);
+	const [smellCounts, setSmellCounts] = useState({
+		[Severity.critical]: 0,
+		[Severity.major]: 0,
+		[Severity.minor]: 0,
+	});
 
 	const [severityFilter, setSeverityFilter] = useState({
-		"critial": true,
-		"major": true,
-		"minor": true,
+		[Severity.critical]: true,
+		[Severity.major]: true,
+		[Severity.minor]: true,
 	});
 
 	const [fileLabel, setFileLabel] = useState('');
@@ -22,7 +28,22 @@ function App() {
 				return;
 			}
 
-			setAllSmells(Array.isArray(message.smells) ? message.smells : []);
+			const smells = Array.isArray(message.smells) ? message.smells : [] 
+			setAllSmells(smells);
+
+			const counts = {
+				[Severity.critical]: 0,
+				[Severity.major]: 0,
+				[Severity.minor]: 0,
+
+			};
+
+			smells.forEach((smell) => {
+				if (counts[Severity.toSeverity(smell.severity)] !== undefined)
+					counts[smell.severity]++;
+			});
+			setSmellCounts(counts);
+
 			setFileLabel(typeof message.fileLabel === 'string' ? message.fileLabel : '');
 		};
 
@@ -36,6 +57,10 @@ function App() {
 		vscode.postMessage({ type: 'goToLine', line: Number(line) });
 	};
 
+	const refreshSmells = () => {
+		vscode.postMessage({ type: "reloadSmells" });
+	}
+
 
 	const changeSeverityFilter = (filter, state) => {
 		setSeverityFilter((prevFilter) => ({
@@ -44,25 +69,29 @@ function App() {
 		}));
 	};
 
-	const filteredSmells = allSmells.filter((smell) => severityFilter[smell.severity]);
+	const filteredSmells = allSmells.filter((smell) => severityFilter[Severity.toSeverity(smell.severity)]);
 
 	return (
-		<main>
-			{allSmells.length === 0 ? (
-				<p className="empty">
-					{fileLabel ? `No code smells found in ${fileLabel}.` : 'Run Bear Sniff to analyse the active Python file.'}
-				</p>
-			) : (
-				<div className="flex flex-col gap-1">
-					<IssueFilter severityFilterCallback={changeSeverityFilter} />
-					{filteredSmells.length === 0 ? (
-						<p className="empty">No code smells found.</p>
-					) : (
-						filteredSmells.map((smell, index) => <IssueItem index={index} smellInfo={smell} />)
-					)
-				}
+		<main className="flex flex-col gap-2">
+				<div className="
+					flex flex-row justify-between
+				">
+					<IssueFilter severityCounts={smellCounts} severityFilterCallback={changeSeverityFilter} />
+					<button
+					 	className="border p-2"
+						onClick={refreshSmells}
+					>Refresh</button>
 				</div>
-			)}
+				{filteredSmells.length === 0 ? (
+					<p className="empty">
+						{fileLabel ? `No code smells found in ${fileLabel}.` : 'Run Bear Sniff to analyse the active Python file.'}
+					</p>
+				) : (
+					<div className="flex flex-col gap-1">
+						{filteredSmells.map((smell, index) => <IssueItem index={index} smellInfo={smell} goToLineCallback={goToLine} />)}
+					</div>
+				)
+			}
 		</main>
 	);
 }

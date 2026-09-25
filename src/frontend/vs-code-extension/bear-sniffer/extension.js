@@ -1,6 +1,8 @@
+
 const vscode = require('vscode');
+const path = require('path');
+const fs = require('fs');
 const { findErrors } = require('./finderrors');
-const { showSmellPanel } = require('./webviewPanel');
 const { publishDiagnostics } = require('./diagnostics');
 
 /**
@@ -9,8 +11,14 @@ const { publishDiagnostics } = require('./diagnostics');
 function activate(context) {
 	console.log('Congratulations, your extension "bear-sniffer" is now active!');
 
+
 	const diagnosticCollection = vscode.languages.createDiagnosticCollection('bear-sniffer');
 	context.subscriptions.push(diagnosticCollection);
+
+	const provider = new BearSnifferWebViewProvider(context);
+	context.subscriptions.push(
+		vscode.window.registerWebviewViewProvider('BearSnifferId', provider)
+	)
 
 	const disposable = vscode.commands.registerCommand('bear-sniffer.readActiveWindow', function () {
 		const editor = vscode.window.activeTextEditor;
@@ -19,12 +27,15 @@ function activate(context) {
 			return;
 		}
 
+		vscode.commands.executeCommand('BearSnifferId.focus')
+
 		const document = editor.document;
 		const userCode = document.getText();
 		const smells = findErrors(userCode);
 
-		publishDiagnostics(diagnosticCollection, document, smells);
-		showSmellPanel(context, document, smells);
+		provider.updateEditor(editor);
+		provider.updateSmells(document, smells);
+		provider.publishDiagnostics(diagnosticCollection, document, smells);
 	});
 
 	context.subscriptions.push(disposable);
@@ -36,3 +47,148 @@ module.exports = {
 	activate,
 	deactivate,
 };
+
+
+class BearSnifferWebViewProvider {
+	static viewId = 'BearSnifferId';
+
+	constructor(context) {
+		this._context = context;
+		this._extensionUri = context.extensionUri;
+		this._webview = undefined;
+		this._targetUri = undefined;
+		this._latestPayload = undefined;
+		this._editor = undefined;
+	}
+
+	resolveWebviewView(webviewView) {
+		this._webview = webviewView.webview;
+
+		this._webview.options = {
+			enableScripts: true,
+			localResourceRoots: [
+				vscode.Uri.joinPath(this._extensionUri, 'webview-ui', 'dist'),
+				vscode.Uri.joinPath(this._extensionUri, 'node_modules', '@vscode', 'dist'),
+			],
+		};
+
+		this._webview.html = this._getHtmlForWebview(this._webview);
+	
+		this._webview.onDidReceiveMessage(this._handleMessage);
+	}
+
+	getActiveEditor() {
+		return vscode.window.activeTextEditor;
+	}
+
+	updateEditor(editor) {
+		if (this._editor === null) this._editor = editor;
+		if (editor !== this._editor) this._editor = editor;
+	}
+
+	updateSmells(document, smells) {
+		this._targetUri = document.uri;
+		this._latestPayload = {
+			type: 'updateSmells',
+			smells,
+			fileLabel: vscode.workspace.asRelativePath(document.uri, false),
+		};
+		this._postSmells();
+	}
+
+	publishDiagnostics(collection, document, smells) {
+		const toDiagnosticSeverity = (severity) => {
+			if (severity == 'critical') return vscode.DiagnosticSeverity.Error;
+			if (severity == 'major') return vscode.DiagnosticSeverity.Warning;
+			if (severity == 'minor') return vscode.DiagnosticSeverity.Information;
+		};
+
+		const diagnostics = smells.map((smell) => {
+			const line = Math.max(0, Math.min(smell.startPosition.row - 1, document.lineCount - 1));
+			const range = document.lineAt(line).range;
+			const diagnostic = new vscode.Diagnostic(
+				range,
+				`${smell.message}: ${smell.suggestion}`,
+				toDiagnosticSeverity(smell.severity)
+			);
+			diagnostic.source = 'bear-sniffer';
+			return diagnostic;
+		});
+	
+		collection.set(document.uri, diagnostics);
+	}
+
+	_postSmells() {
+		if (this._webview && this._latestPayload) {
+			this._webview.postMessage(this._latestPayload);
+		}
+	}
+
+	_handleMessage = async (message) => {
+		if (!message) return;
+		if (message.type === 'ready') {
+			this._postSmells();
+			return;
+		}
+		if (message.type === "reloadSmells") {
+			this.updateEditor(this.getActiveEditor());
+			const document = this._editor.document;
+			const smells = findErrors(document.getText());
+			this.updateSmells(document, smells);
+			return;
+		}
+
+		if (message.type !== 'goToLine' || !this._targetUri) return;
+		const doc = await vscode.workspace.openTextDocument(this._targetUri);
+		await this._revealLine(doc, Number(message.line));
+	}
+
+	async _revealLine(document, lineOneBased) {
+		const line = Math.max(0, Math.min(lineOneBased - 1, document.lineCount - 1));
+		const editor = await vscode.window.showTextDocument(document, {
+		preview: false,
+		preserveFocus: false,
+		});
+		const range = editor.document.lineAt(line).range;
+		editor.selection = new vscode.Selection(range.start, range.end);
+		editor.revealRange(range, vscode.TextEditorRevealType.InCenter);
+	}
+
+	_getHtmlForWebview(webview) {
+		const distUri = vscode.Uri.joinPath(this._extensionUri, 'webview-ui', 'dist');
+		const indexPath = path.join(distUri.fsPath, 'index.html');
+
+		if (!fs.existsSync(indexPath)) {
+			return `
+				<!DOCTYPE html>
+				<html lang="en">
+				<body>
+					<p>Webview build is missing. Run <code>npm run build:webview</code> from the extension folder.</p>
+				</body>
+				</html>
+			`;
+		}
+
+		const csp = [
+			`default-src 'none'`,
+			`img-src ${webview.cspSource} https: data:`,
+			`script-src ${webview.cspSource}`,
+			`style-src ${webview.cspSource} 'unsafe-inline'`,
+			`font-src ${webview.cspSource}`,
+		].join('; ');
+
+		let html = fs.readFileSync(indexPath, 'utf8');
+		html = html.replace(
+			'<head>',
+			`<head>
+			<meta http-equiv="Content-Security-Policy" content="${csp}">`
+		);
+		html = html.replace(/(src|href)="(\.\/[^"]+)"/g, (_match, attr, src) => {
+			const assetPath = src.replace(/^\.\//, '');
+			const uri = webview.asWebviewUri(vscode.Uri.joinPath(distUri, assetPath));
+			return `${attr}="${uri}"`;
+		});
+
+	return html;
+	}
+}
