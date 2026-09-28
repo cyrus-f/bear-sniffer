@@ -1,7 +1,6 @@
 # User Evaluation Session Notes
 
 ## Participant ID 0
-
 - used their own laptop
 - opened csse1001 assignments and other python code etc
 - had mostly positive feedback
@@ -38,5 +37,15 @@
 - Said that the ordering of smells seemed a bit random.
 - Didn't seem clear to them when the code smells would get refreshed.
 
-## Participant ID 4
-TODO
+## Participant ID 4 ("Jack Heard")
+N/A
+
+## Participant ID 5 ("4307")
+N/A
+
+## Participant ID 6
+- Suggested having it take you to the line when clicking on the smell, and also temporarily highlighting a specific set of columns in the line rather than the whole line.
+- Said that the "Redundant for loop indexing" description wasn't detailed enough.
+    - Said in general the smell descriptions could include more of a "why" and a better explanation, not just "what" to do.
+- Was not clear to them when and how the code smells would get refreshed.
+- The function of the Critical/Minor/Major buttons seemed obvious to him.
