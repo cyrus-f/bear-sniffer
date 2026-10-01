@@ -38,10 +38,28 @@
 - Didn't seem clear to them when the code smells would get refreshed.
 
 ## Participant ID 4 ("Jack Heard")
-N/A
+- Tested using my (Jordan) computer using the smelly-tests
+- Didn’t know what code smells are
+- Did detect the filter toggle thing, thought it was clear and good but had some issues figuring it out
+- The undefined underline thing was confusing (the way the code smell line is highlighted)
+- Indicating a spread of lines rather than a single line (for smells spanning multiple lines) would be clearer 
+- What broad exception means isn’t fully clear (add a specific exception)
+- Once you select an underline thing, you can go up and down by selecting an arrow which is cool.
 
 ## Participant ID 5 ("4307")
-N/A
+- Tested using my (Jordan) computer using the smelly-tests
+- Doesn’t know what code smells (I forgot to put that in README oops)
+- Was able to figure out how to use it fairly easily
+- Liked the labelling and colour coding
+- Wanted a hyperlink between an issue and the line its on
+- Collapse all of the expanded code smells might be nice
+- Assumed that the sniffer is correct (even when it was wrong on nested-conditionals.py)
+- Got “no active editor” pop up, whatever that is we ignored it
+- Accidentally selected the issues degree filter and thought it was cool
+- Wanted it to show the number of error of each degree on the UI (i.e. 3 minor errors, etc)
+- Different font or quotes or something to indicate code in code smell explanations would make it easier to see
+- The way Bear-sniffer highlights a line doesn’t make it obvious why the line is there, it just looks like a bug currently
+- Add a refresh button
 
 ## Participant ID 6
 - Suggested having it take you to the line when clicking on the smell, and also temporarily highlighting a specific set of columns in the line rather than the whole line.
