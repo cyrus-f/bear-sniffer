@@ -3,6 +3,7 @@ import { vscode } from './vscode.js';
 
 import IssueItem from './components/IssueItem.jsx';
 import IssueFilter from './components/IssueFilter.jsx';
+import RefreshButton from './components/RefreshButton.jsx';
 import Severity from "./resources/Severity.js";
 
 function App() {
@@ -77,10 +78,7 @@ function App() {
 					flex flex-row justify-between
 				">
 					<IssueFilter severityCounts={smellCounts} severityFilterCallback={changeSeverityFilter} />
-					<button
-					 	className="border p-2"
-						onClick={refreshSmells}
-					>Refresh</button>
+					<RefreshButton refreshCallback={refreshSmells}/>
 				</div>
 				{filteredSmells.length === 0 ? (
 					<p className="empty">
