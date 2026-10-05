@@ -6,7 +6,8 @@ const broadexceptions = require('./broadexception.js');
 const unnecessaryelse = require('./unnecessary-else.js');
 const builtinnameshadowing = require('./built-in-name-shadowing.js');
 const broadSwallowedExceptions = require('./broadswallowedexceptions.js');
-const unusedCode = require('./unusedCode.js')
+const unusedCode = require('./unusedCode.js');
+const redundantbooleancomparison = require('./redundantbooleancomparison.js');
 
 module.exports = [
     redundantIfReturn,
@@ -18,5 +19,6 @@ module.exports = [
     builtinnameshadowing,
     broadSwallowedExceptions,
     mutabledefaultargs,
+    redundantbooleancomparison,
     unusedCode
 ];

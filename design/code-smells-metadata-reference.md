@@ -103,3 +103,9 @@ Choose the FIRST matching case:
 | Handler body contains only `pass` | This handler silently ignores an exception. Consider handling the failure explicitly, or let the exception propagate. |
 | Bare `except:` or `except BaseException` | This handler catches all exceptions, including attempts to stop the program. Consider catching specific expected exceptions. |
 | `except Exception` | This handler catches a broad range of errors and may hide bugs. Consider catching the specific exceptions you expect. |
+
+
+## Redundant boolean comparisons
+**severity:** `minor`
+
+**description:** Redundant comparison against a boolean expresion. Consider removing the comparison and negating the result if necessary."
