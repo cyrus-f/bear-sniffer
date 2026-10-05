@@ -34,14 +34,8 @@ function find(rootNode) {
             continue;
         }
 
-        const startLine = {
-            column: match.captures[0].node.startPosition.column + 1,
-            row: match.captures[0].node.startPosition.row + 1
-        };
-        const endLine = {
-            column: match.captures[1].node.endPosition.column + 1,
-            row: match.captures[1].node.endPosition.row + 1
-        };
+        const startLine = match.captures[0].node;
+        const endLine = match.captures[1].node.endPosition;
 
         // disabling for now to test integrating with exsting logic
         issues.push(
