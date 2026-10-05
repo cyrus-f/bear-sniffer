@@ -34,7 +34,7 @@ function find(rootNode) {
             continue;
         }
 
-        const startLine = match.captures[0].node;
+        const startLine = match.captures[0].node.startPosition;
         const endLine = match.captures[1].node.endPosition;
 
         // disabling for now to test integrating with exsting logic
