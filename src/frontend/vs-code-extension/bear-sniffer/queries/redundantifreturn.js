@@ -51,14 +51,8 @@ const find = (ast) => {
         packet.push({
             "smellName": "Redundant if statement",
             "severity": "minor", // - set in frontend? captured from where?
-            "startPosition": {
-                "column": capture.captures[0].node.startPosition.column + 1,
-                "row": capture.captures[0].node.startPosition.row + 1
-            },
-            "endPosition": {
-                "column": capture.captures[1].node.endPosition.column + 1,
-                "row": capture.captures[1].node.endPosition.row + 1
-            },
+            "startPosition": capture.captures[0].node.startPosition,
+            "endPosition": capture.captures[1].node.endPosition,
             "description": "The use of an \"if" +
                 (capture.pattern < 2 ? " else" : "") +
                 "\" block where the different branches return a boolean is redundant. " +
