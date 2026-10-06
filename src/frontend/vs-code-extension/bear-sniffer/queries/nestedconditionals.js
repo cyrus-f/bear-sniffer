@@ -50,25 +50,19 @@ function find(rootNode) {
             continue;
         }
 
-        const start = {
-            column: chain.startNode.startPosition.column + 1,
-            row: chain.startNode.startPosition.row + 1
-        };
+        const start = chain.startNode.startPosition;
 
         const colon = chain.endNode.children.find(node => node.type === ":");
         const endNode = (colon) ? colon : chain.endNode;
-        const end = {
-            column: endNode.endPosition.column + 1,
-            row: endNode.endPosition.row + 1
-        }
+        const end = endNode.endPosition;
 
         // all values just decided here. not consistent with other places, if is defined elsewhere
         issues.push({
-            smellName: "Nested conditionals",
-            severity: 1,
+            smellName: "Avoidable Nested Conditionals",
+            severity: "minor",
             startPosition: start,
             endPosition: end,
-            description: "What can I say? You're bad at coding"
+            description: "These nested conditions make the code harder to follow. Consider combining conditions with and or handling an early exit first."
         });
     }
     
