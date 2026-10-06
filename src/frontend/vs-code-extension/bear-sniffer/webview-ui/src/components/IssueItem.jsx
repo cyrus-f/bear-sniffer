@@ -49,7 +49,7 @@ function IssueItem({ smellInfo, goToLineCallback }) {
         onClick={handleOnClick}
       >
         <div className="flex flex-row gap-2">
-            <p className="">Line {smell.startPosition.row}:</p>
+            <p className="">Line {smell.startPosition.row + 1}:</p>
             <p className="title">{smell.smellName}</p>
         </div>
         <div className="pr-1">
