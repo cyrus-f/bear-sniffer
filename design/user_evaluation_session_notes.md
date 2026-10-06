@@ -67,3 +67,42 @@
     - Said in general the smell descriptions could include more of a "why" and a better explanation, not just "what" to do.
 - Was not clear to them when and how the code smells would get refreshed.
 - The function of the Critical/Minor/Major buttons seemed obvious to him.
+
+---
+
+# From the Week 10 Studio Session
+
+## Participant ID 7
+- Liked the UI
+- Found bug where the the highlighting diagnostic lines do not match to the UI
+- Could not make a critical code smell show up.
+- Thought putting an agent (llm) into the description would be informative
+- Liked the accuracy of the implementation (seeing what went wrong and why to fix it is very accurate)
+
+## Particpant ID 8
+- Found bug where the code wasn't being sorted (using the command palette to open bear sniffer, causes unsortedness)
+- Counts in the issue numbers weren't updating
+- Found issue with incorrect line numbering between vscode and UI
+- redundant if statement spelling mistakes
+- Would want to change smells when changing file (auto refresh on file change)
+- was forgetting what file the smells currently show (display file name in window)
+
+## Participant ID 9
+- Wanted to use Claude to write a large python file and see how well the code sniffer works
+- Did prompt for a few of the code smells we have implemented
+- Highlighting code smells takes you to wrong line in big test file
+
+## Participant ID 10
+- Had to be shown the command palette to use bear sniffer (common for all testers)
+- Had to be told of the refresh button after switching files (tried to relied on using the command palette again)
+- Liked how it jumped you to the correct line
+- Needed to close the description box and open to go back. Might want a go to button or method?
+- Needed prompting on how to fix an error. At the end did manage to fix it, and liked how it said the change was fixed.
+- Like the process that was done
+- if was using it explanations were good, short and easy to read.
+- if using this would really like it and was plenty for use.
+- picked up errors well, and liked the transporting to the line.
+
+
+
+
