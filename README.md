@@ -1,4 +1,48 @@
-# DECO3801 / DECO7381 Team Project Repository
+# DECO3801 Team Project Repository - Team 48 The Bears
+
+We have built a code smell detection tool called Bear Sniffer.
+It is implemented as a VS Code extension and can be downloaded through this link or through the VS Code application itself:
+
+[marketplace.visualstudio.com/items?itemName=TheBears.bear-sniffer](marketplace.visualstudio.com/items?itemName=TheBears.bear-sniffer)
+
+
+If building the extension locally you must clone the repo:
+
+`git clone https://github.com/Studio3Build-2026s2/team-48-the-bears.git`
+
+then go into the project directory:
+
+`cd team-48-the-bears/src/frontend/vs-code-extension/bear-sniffer`
+
+install the dependencies:
+
+`npm install`
+
+then install the webview dependencies (as the web UI is a separate node project with separate package json)
+
+`cd webview-ui`
+
+`npm install`
+
+then go back to the project directory by running:
+
+`cd ..`
+
+open vs code:
+
+`code .`
+
+inside vs code open the file `extension.js` and hit F5.
+
+this will run the extension locally in debug mode and open a new vs code window called 'Development Host' which has the extension installed in it. 
+
+in that window you can open a python file and run the extension on it as per the instruction manual on the storepage.
+
+**Below content is just from the template not important, leaving it here just in case** 
+
+---
+
+## Legacy template stuff
 
 This repository is the working space for your DECO3801 / DECO7381 team project.
 

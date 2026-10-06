@@ -1,3 +1,4 @@
+const longFunctions = require('./long-functions.js')
 const redundantIfReturn = require('./redundantifreturn.js');
 const redundantIndexing = require('./redundantindexing.js');
 const nestedConditionals = require('./nestedconditionals.js');
@@ -20,5 +21,6 @@ module.exports = [
     broadSwallowedExceptions,
     mutabledefaultargs,
     redundantbooleancomparison,
+    longFunctions,
     unusedCode
 ];
