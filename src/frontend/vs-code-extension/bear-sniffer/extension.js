@@ -124,6 +124,17 @@ class BearSnifferWebViewProvider {
 		}
 	}
 
+	sortedSmells(smells) {
+		return smells.sort((a, b) => {
+			const aStartPos = a.startPosition.row;
+			const bStartPos = b.startPosition.row;
+
+			if (aStartPos < bStartPos) return -1;
+			if (aStartPos > bStartPos) return 1;
+			return 0;
+		});
+	}
+
 	_handleMessage = async (message) => {
 		if (!message) return;
 		if (message.type === 'ready') {
@@ -134,7 +145,7 @@ class BearSnifferWebViewProvider {
 			this.updateEditor(this.getActiveEditor());
 			const document = this._editor.document;
 			const smells = findErrors(document.getText());
-			this.updateSmells(document, smells);
+			this.updateSmells(document, this.sortedSmells(smells));
 			return;
 		}
 
