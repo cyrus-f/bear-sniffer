@@ -28,7 +28,7 @@ function IssueItem({ smellInfo, goToLineCallback }) {
     setMoreInfoShowing(!isMoreInfoShowing);
 
     if (!isMoreInfoShowing)
-      goToLineCallback(smell.startPosition.row);
+      goToLineCallback(smell.startPosition.row + 1);
 
   }
 

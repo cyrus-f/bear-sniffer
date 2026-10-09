@@ -5,6 +5,7 @@ import IssueItem from './components/IssueItem.jsx';
 import IssueFilter from './components/IssueFilter.jsx';
 import RefreshButton from './components/RefreshButton.jsx';
 import Severity from "./resources/Severity.js";
+import FileLabel from './components/FileLabel.jsx';
 
 function App() {
 	const [allSmells, setAllSmells] = useState([]);
@@ -40,8 +41,9 @@ function App() {
 			};
 
 			smells.forEach((smell) => {
-				if (counts[Severity.toSeverity(smell.severity)] !== undefined)
-					counts[smell.severity]++;
+				const severity = Severity.toSeverity(smell.severity);
+				if (counts[severity] !== undefined)
+					counts[severity]++;
 			});
 			setSmellCounts(counts);
 
@@ -80,6 +82,7 @@ function App() {
 					<IssueFilter severityCounts={smellCounts} severityFilterCallback={changeSeverityFilter} />
 					<RefreshButton refreshCallback={refreshSmells}/>
 				</div>
+				<FileLabel className="p-2" file={fileLabel} />
 				{filteredSmells.length === 0 ? (
 					<p className="empty">
 						{fileLabel ? `No code smells found in ${fileLabel}.` : 'Run Bear Sniff to analyse the active Python file.'}
