@@ -21,7 +21,7 @@ function addPacket(start, last, end, packets) {
         "smellName": "Avoidable Nested Conditionals",
         "severity": "minor",
         "startPosition": start,
-        "endPosition": { row: last.row + 1, column: end.column },
+		"endPosition": { row: last.row + 1, column: end.column },
         "description": "These nested conditions make the code harder to follow." +
         "Consider combining conditions with and or handling an early exit first"
     });
