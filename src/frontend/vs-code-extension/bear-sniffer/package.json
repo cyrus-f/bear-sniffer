@@ -19,7 +19,7 @@
         {
           "id": "bear-sniffer",
           "title": "Bear Sniffer",
-          "icon": "resources/bear-icon.svg"
+          "icon": "resources/bear-icon.png"
         }
       ]
     },
@@ -29,7 +29,7 @@
             "id": "BearSnifferId",
             "name": "Bear Sniffer",
             "type": "webview",
-            "icon": "resources/bear-icon.svg"
+            "icon": "resources/bear-icon.png"
           }
       ]
     },
