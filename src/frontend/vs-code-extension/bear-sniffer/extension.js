@@ -22,7 +22,6 @@ function activate(context) {
 
 		vscode.commands.executeCommand('BearSnifferId.focus')
 
-		provider.updateDiagnosticCollection(diagnosticCollection);
 		provider.reloadSmells();
 	});
 
@@ -59,15 +58,11 @@ class BearSnifferWebViewProvider {
 		);
 
 		this._context.subscriptions.push(
-			vscode.window.onDidChangeActiveTextEditor(() => (
-				console.log("changedActiveTextEditor")
-			))
+			vscode.window.onDidChangeActiveTextEditor(() => this.reloadSmells())
 		);
 
 		this._context.subscriptions.push(
-			vscode.workspace.onDidSaveTextDocument(() => (
-				console.log("savedTextDocument")
-			))
+			vscode.workspace.onDidSaveTextDocument(() => this.reloadSmells())
 		);
 	}
 
@@ -152,10 +147,7 @@ class BearSnifferWebViewProvider {
 
 	reloadSmells() {
 		const editor = this.getActiveEditor();
-		if (!editor) {
-			vscode.window.showErrorMessage('No active editor selected');
-			return;
-		}
+		if (!editor) return;
 		this.updateEditor(editor);
 		const document = this._editor.document;
 		const smells = this.sortedSmells(findErrors(document.getText()));
