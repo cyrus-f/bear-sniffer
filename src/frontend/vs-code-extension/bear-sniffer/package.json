@@ -15,7 +15,7 @@
   "main": "./extension.js",
   "contributes": {
     "viewsContainers": {
-      "secondarySidebar": [
+      "activitybar": [
         {
           "id": "bear-sniffer",
           "title": "Bear Sniffer",
