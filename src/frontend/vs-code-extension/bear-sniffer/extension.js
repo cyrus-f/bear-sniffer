@@ -11,22 +11,7 @@ const Severity = require('./webview-ui/src/resources/Severity').default;
 function activate(context) {
 	console.log('Congratulations, your extension "bear-sniffer" is now active!');
 
-
-	const diagnosticCollection = vscode.languages.createDiagnosticCollection('bear-sniffer');
-	context.subscriptions.push(diagnosticCollection);
-
 	const provider = new BearSnifferWebViewProvider(context);
-	context.subscriptions.push(
-		vscode.window.registerWebviewViewProvider('BearSnifferId', provider)
-	);
-
-	context.subscriptions.push(
-		vscode.window.onDidChangeActiveTextEditor()
-	);
-
-	context.subscriptions.push(
-		vscode.workspace.onDidSaveTextDocument()
-	);
 
 	const disposable = vscode.commands.registerCommand('bear-sniffer.readActiveWindow', function () {
 		const editor = vscode.window.activeTextEditor;
@@ -62,7 +47,28 @@ class BearSnifferWebViewProvider {
 		this._targetUri = undefined;
 		this._latestPayload = undefined;
 		this._editor = undefined;
-		this._diagnosticCollection = undefined;
+		this._diagnosticCollection = vscode.languages.createDiagnosticCollection('bear-sniffer');
+		this.initialize_subscriptions();
+	}
+
+	initialize_subscriptions() {
+		this._context.subscriptions.push(this._diagnosticCollection);
+
+		this._context.subscriptions.push(
+			vscode.window.registerWebviewViewProvider('BearSnifferId', this)
+		);
+
+		this._context.subscriptions.push(
+			vscode.window.onDidChangeActiveTextEditor(() => (
+				console.log("changedActiveTextEditor")
+			))
+		);
+
+		this._context.subscriptions.push(
+			vscode.workspace.onDidSaveTextDocument(() => (
+				console.log("savedTextDocument")
+			))
+		);
 	}
 
 	resolveWebviewView(webviewView) {
@@ -88,11 +94,6 @@ class BearSnifferWebViewProvider {
 	updateEditor(editor) {
 		if (this._editor === null) this._editor = editor;
 		if (editor !== this._editor) this._editor = editor;
-	}
-
-	updateDiagnosticCollection(collection) {
-		if (collection === null) return;
-		this._diagnosticCollection = collection;
 	}
 
 	updateSmells(document, smells) {
@@ -125,6 +126,10 @@ class BearSnifferWebViewProvider {
 			return diagnostic;
 		});
 	
+
+		if (this._diagnosticCollection === null)
+			this._diagnosticCollection = vscode.languages.createDiagnosticCollection('bear-sniffer')
+
 		this._diagnosticCollection.set(document.uri, diagnostics);
 	}
 
