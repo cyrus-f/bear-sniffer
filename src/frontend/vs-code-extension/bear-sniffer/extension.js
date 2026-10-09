@@ -3,7 +3,7 @@ const vscode = require('vscode');
 const path = require('path');
 const fs = require('fs');
 const { findErrors } = require('./finderrors');
-const { publishDiagnostics } = require('./diagnostics');
+const Severity = require('./webview-ui/src/resources/Severity').default;
 
 /**
  * @param {vscode.ExtensionContext} context
@@ -18,7 +18,15 @@ function activate(context) {
 	const provider = new BearSnifferWebViewProvider(context);
 	context.subscriptions.push(
 		vscode.window.registerWebviewViewProvider('BearSnifferId', provider)
-	)
+	);
+
+	context.subscriptions.push(
+		vscode.window.onDidChangeActiveTextEditor()
+	);
+
+	context.subscriptions.push(
+		vscode.workspace.onDidSaveTextDocument()
+	);
 
 	const disposable = vscode.commands.registerCommand('bear-sniffer.readActiveWindow', function () {
 		const editor = vscode.window.activeTextEditor;
@@ -29,13 +37,8 @@ function activate(context) {
 
 		vscode.commands.executeCommand('BearSnifferId.focus')
 
-		const document = editor.document;
-		const userCode = document.getText();
-		const smells = findErrors(userCode);
-
-		provider.updateEditor(editor);
-		provider.updateSmells(document, smells);
-		provider.publishDiagnostics(diagnosticCollection, document, smells);
+		provider.updateDiagnosticCollection(diagnosticCollection);
+		provider.reloadSmells();
 	});
 
 	context.subscriptions.push(disposable);
@@ -59,6 +62,7 @@ class BearSnifferWebViewProvider {
 		this._targetUri = undefined;
 		this._latestPayload = undefined;
 		this._editor = undefined;
+		this._diagnosticCollection = undefined;
 	}
 
 	resolveWebviewView(webviewView) {
@@ -86,6 +90,11 @@ class BearSnifferWebViewProvider {
 		if (editor !== this._editor) this._editor = editor;
 	}
 
+	updateDiagnosticCollection(collection) {
+		if (collection === null) return;
+		this._diagnosticCollection = collection;
+	}
+
 	updateSmells(document, smells) {
 		this._targetUri = document.uri;
 		this._latestPayload = {
@@ -96,15 +105,16 @@ class BearSnifferWebViewProvider {
 		this._postSmells();
 	}
 
-	publishDiagnostics(collection, document, smells) {
-		const toDiagnosticSeverity = (severity) => {
-			if (severity == 'critical') return vscode.DiagnosticSeverity.Error;
-			if (severity == 'major') return vscode.DiagnosticSeverity.Warning;
-			if (severity == 'minor') return vscode.DiagnosticSeverity.Information;
+	publishDiagnostics(document, smells) {
+		const toDiagnosticSeverity = (smellSeverity) => {
+			const severity = Severity.toSeverity(smellSeverity);
+			if (severity == Severity.critical) return vscode.DiagnosticSeverity.Error;
+			if (severity == Severity.major) return vscode.DiagnosticSeverity.Warning;
+			if (severity == Severity.minor) return vscode.DiagnosticSeverity.Information;
 		};
 
 		const diagnostics = smells.map((smell) => {
-			const line = Math.max(0, Math.min(smell.startPosition.row - 1, document.lineCount - 1));
+			const line = Math.max(0, Math.min(smell.startPosition.row, document.lineCount - 1));
 			const range = document.lineAt(line).range;
 			const diagnostic = new vscode.Diagnostic(
 				range,
@@ -115,7 +125,7 @@ class BearSnifferWebViewProvider {
 			return diagnostic;
 		});
 	
-		collection.set(document.uri, diagnostics);
+		this._diagnosticCollection.set(document.uri, diagnostics);
 	}
 
 	_postSmells() {
@@ -135,6 +145,19 @@ class BearSnifferWebViewProvider {
 		});
 	}
 
+	reloadSmells() {
+		const editor = this.getActiveEditor();
+		if (!editor) {
+			vscode.window.showErrorMessage('No active editor selected');
+			return;
+		}
+		this.updateEditor(editor);
+		const document = this._editor.document;
+		const smells = this.sortedSmells(findErrors(document.getText()));
+		this.updateSmells(document, smells);
+		this.publishDiagnostics(document, smells);
+	}
+
 	_handleMessage = async (message) => {
 		if (!message) return;
 		if (message.type === 'ready') {
@@ -142,10 +165,7 @@ class BearSnifferWebViewProvider {
 			return;
 		}
 		if (message.type === "reloadSmells") {
-			this.updateEditor(this.getActiveEditor());
-			const document = this._editor.document;
-			const smells = findErrors(document.getText());
-			this.updateSmells(document, this.sortedSmells(smells));
+			this.reloadSmells();
 			return;
 		}
 
