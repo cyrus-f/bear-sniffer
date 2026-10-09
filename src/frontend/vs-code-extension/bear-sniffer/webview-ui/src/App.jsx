@@ -41,12 +41,12 @@ function App() {
 			};
 
 			smells.forEach((smell) => {
-				if (counts[Severity.toSeverity(smell.severity)] !== undefined)
-					counts[smell.severity]++;
+				const severity = Severity.toSeverity(smell.severity);
+				if (counts[severity] !== undefined)
+					counts[severity]++;
 			});
 			setSmellCounts(counts);
 
-			console.log(typeof message.fileLabel === 'string' ? message.fileLabel : '');
 			setFileLabel(typeof message.fileLabel === 'string' ? message.fileLabel : '');
 		};
 
@@ -82,7 +82,7 @@ function App() {
 					<IssueFilter severityCounts={smellCounts} severityFilterCallback={changeSeverityFilter} />
 					<RefreshButton refreshCallback={refreshSmells}/>
 				</div>
-				<FileLabel file={fileLabel} />
+				<FileLabel className="p-2" file={fileLabel} />
 				{filteredSmells.length === 0 ? (
 					<p className="empty">
 						{fileLabel ? `No code smells found in ${fileLabel}.` : 'Run Bear Sniff to analyse the active Python file.'}

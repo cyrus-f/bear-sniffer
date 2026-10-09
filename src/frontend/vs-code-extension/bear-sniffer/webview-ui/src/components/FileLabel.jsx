@@ -13,8 +13,9 @@ function FileLabel({ file }) {
     }, [file]);
 
     return (
-        <p className="text-xs">
-            {!filePath || filePath === '' ? "No active file" : "Sniffing: " + filePath}
+        <p className="text-xs font-semibold">
+            <span>Sniffing: </span>
+            <span>{ !filePath || filePath === '' ? "None" : filePath }</span>
         </p>
     );
 }
