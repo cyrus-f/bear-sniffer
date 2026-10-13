@@ -21,6 +21,18 @@ Detect code smells in the current Python file and explains them.
 3. Search for "Bear Sniff" and select it
 4. Repeat steps 2-3 each time you make changes to the file
 
+## List of Code smells detected
+- Use of if statements when returning a boolean
+- Usage of itteration on the length of a list instead of itterators
+- Stacking if statements instead of using `and` statements
+- Having mutable default arguments for funcitons or classes
+- Error handling by catching overly broad exceptions
+- Use of an else statement for an if statement that will never fall through
+- Overwriting default python names
+- Boolean comparison against a constant boolean
+- Functions of excessive length
+- Dead Code
+
 ## Requirements
 
 Requires version 1.134.0 or greater of VSCode to use

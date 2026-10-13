@@ -38,61 +38,15 @@ this will run the extension locally in debug mode and open a new vs code window 
 
 in that window you can open a python file and run the extension on it as per the instruction manual on the storepage.
 
-**Below content is just from the template not important, leaving it here just in case** 
 
----
-
-## Legacy template stuff
-
-This repository is the working space for your DECO3801 / DECO7381 team project.
-
-Your team should use this repository to store your prototype code, design artefacts, documentation, project evidence, testing materials, deployment notes, and other relevant project work.
-
-This repository is also part of your project evidence. Teaching staff will use it to review team progress, project quality, decision-making, and individual contributions throughout the semester.
-
-Teams must keep the major folders for specification, design, documentation, evidence, source code, testing, and deployment. Teams may adapt the internal source-code structure to suit their project architecture.
-
----
-
-## Repository Structure
-
-```text
-project/
-├── deployment/
-│   └── README.md
-├── design/
-│   └── README.md
-├── docs/
-│   ├── meeting-notes/
-│   ├── decisions/
-│   └── risks/
-├── evidence/
-│   ├── weekly-contribution/
-│   ├── user-testing/
-│   └── screenshots/
-├── spec/
-│   ├── requirements.md
-│   ├── statement-of-work.md
-│   └── user-stories.md
-├── src/
-│   ├── frontend/
-│   ├── backend/
-│   └── database/
-│       ├── schema/
-│       ├── migrations/
-│       └── seed-data/
-└── tests/
-    ├── frontend/
-    ├── backend/
-    └── integration/
-```
-
----
-
-## Getting Started
-
-This repository has already been created for your team, with all team members and teaching staff added.
-
-Use this repository for all of your team's project work. Update this `README.md` to match your project, and start using issues, branches, commits, pull requests, and GitHub Projects from the beginning of the semester.
-
-Your repository is part of your project evidence. It should show regular progress, not only final submission files.
+## List of Code smells detected
+- Use of if statements when returning a boolean
+- Usage of itteration on the length of a list instead of itterators
+- Stacking if statements instead of using `and` statements
+- Having mutable default arguments for funcitons or classes
+- Error handling by catching overly broad exceptions
+- Use of an else statement for an if statement that will never fall through
+- Overwriting default python names
+- Boolean comparison against a constant boolean
+- Functions of excessive length
+- Dead Code
