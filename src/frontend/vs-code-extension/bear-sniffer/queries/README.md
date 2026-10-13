@@ -22,3 +22,5 @@ Where `NAME`, `LEVEL`, `DESC` are strings, and `POS` are objects in the form:
 
 Add the line `const moduleName = require('./modulename.js');` to the top of `index.js`
 Add `moduleName` to the list that module.exports is assigned to
+
+Add a small description to the project and extention README.md
