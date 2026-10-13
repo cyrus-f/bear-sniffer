@@ -3,7 +3,7 @@ const vscode = require('vscode');
 const path = require('path');
 const fs = require('fs');
 const { findErrors } = require('./finderrors');
-const Severity = require('./webview-ui/src/resources/Severity').default;
+const Severity = require('./Severity').default;
 
 /**
  * @param {vscode.ExtensionContext} context

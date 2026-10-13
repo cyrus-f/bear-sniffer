@@ -1,4 +1,4 @@
-import Severity from "../resources/Severity";
+import Severity from "../../../Severity";
 
 function ToggleButton({ severity, count, active, onToggle }) {
   const color = Severity.getColour(severity);

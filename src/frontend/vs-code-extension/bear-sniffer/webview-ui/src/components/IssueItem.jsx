@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronDoubleLeftIcon, ChevronDoubleDownIcon } from "@heroicons/react/16/solid"; 
-import Severity from "../resources/Severity";
+import Severity from "../../../Severity";
 
 /*
  Want the entire background of the active showing issue

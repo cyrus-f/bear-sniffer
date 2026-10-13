@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Severity from "../resources/Severity";
+import Severity from "../../../Severity";
 import ToggleButton from "./ToggleButton";
 
 function IssueFilter({ severityCounts, severityFilterCallback }) {

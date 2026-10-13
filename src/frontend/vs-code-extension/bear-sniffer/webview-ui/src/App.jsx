@@ -4,7 +4,7 @@ import { vscode } from './vscode.js';
 import IssueItem from './components/IssueItem.jsx';
 import IssueFilter from './components/IssueFilter.jsx';
 import RefreshButton from './components/RefreshButton.jsx';
-import Severity from "./resources/Severity.js";
+import Severity from "../../Severity.js";
 import FileLabel from './components/FileLabel.jsx';
 
 function App() {
