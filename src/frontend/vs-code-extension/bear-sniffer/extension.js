@@ -100,8 +100,6 @@ class BearSnifferWebViewProvider {
 						Object.keys(this._code_smell_table).forEach(key => {
 							this._code_smell_table[key] = labels.includes(key);
 						})
-						
-						console.log(this._code_smell_table);
 
 						quickPick.hide();
 					})

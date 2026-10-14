@@ -77,7 +77,7 @@ function App() {
 	return (
 		<main className="flex flex-col gap-2">
 				<div className="
-					flex flex-row justify-between
+					flex flex-row justify-between pb-2
 				">
 					<IssueFilter severityCounts={smellCounts} severityFilterCallback={changeSeverityFilter} />
 					<RefreshButton refreshCallback={refreshSmells}/>
