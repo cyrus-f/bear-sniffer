@@ -16,10 +16,11 @@ Detect code smells in the current Python file and explains them.
 
 ## How to Use
 
-1. Open the python file you want to sniff
-2. Hit `CTRL + SHIFT + P` (or MacOS: `CMD SHIFT P`) or go to the search bar and type ">"
-3. Search for "Bear Sniff" and select it
-4. Repeat steps 2-3 each time you make changes to the file
+1. Open VS Code and make sure you are not in Restricted Mode (Trust the folder)
+2. Open the python file you want to sniff
+3. Hit `CTRL + SHIFT + P` (or MacOS: `CMD SHIFT P`) or go to the search bar and type ">"
+4. Search for "Bear Sniff" and select it
+5. Repeat steps 2-3 each time you make changes to the file
 
 ## List of Code smells detected
 - Use of if statements when returning a boolean
