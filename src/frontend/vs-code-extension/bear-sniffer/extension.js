@@ -190,12 +190,18 @@ class BearSnifferWebViewProvider {
 		});
 	}
 
+	filterSmells(smells) {
+		return smells.filter(smell => {
+			return this._code_smell_table[smell.smellName];
+		})
+	}
+
 	reloadSmells() {
 		const editor = this.getActiveEditor();
 		if (!editor) return;
 		this.updateEditor(editor);
 		const document = this._editor.document;
-		const smells = this.sortedSmells(findErrors(document.getText()));
+		const smells = this.filterSmells(this.sortedSmells(findErrors(document.getText())));
 		this.updateSmells(document, smells);
 		this.publishDiagnostics(document, smells);
 	}
