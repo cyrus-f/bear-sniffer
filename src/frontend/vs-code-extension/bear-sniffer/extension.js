@@ -101,6 +101,7 @@ class BearSnifferWebViewProvider {
 							this._code_smell_table[key] = labels.includes(key);
 						})
 
+						this.reloadSmells();
 						quickPick.hide();
 					})
 
@@ -201,7 +202,7 @@ class BearSnifferWebViewProvider {
 		if (!editor) return;
 		this.updateEditor(editor);
 		const document = this._editor.document;
-		const smells = this.filterSmells(this.sortedSmells(findErrors(document.getText())));
+		const smells = this.sortedSmells(this.filterSmells(findErrors(document.getText())));
 		this.updateSmells(document, smells);
 		this.publishDiagnostics(document, smells);
 	}
