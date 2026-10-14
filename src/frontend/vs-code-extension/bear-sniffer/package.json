@@ -37,9 +37,26 @@
       {
         "command": "bear-sniffer.readActiveWindow",
         "title": "Bear Sniff",
+        "category": "Bear Sniffer",
         "description": "Read the active window and extract the code"
+      },
+      {
+        "command": "bear-sniffer.openToggleSmellsMenu",
+        "icon": "$(settings)",
+        "title": "Toggle Smells",
+        "category": "Bear Sniffer",
+        "description": "Open the menu to change what code smells are shown"
       }
-    ]
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "bear-sniffer.openToggleSmellsMenu",
+          "when": "view == BearSnifferId",
+          "group": "navigation"
+        }
+      ]
+    }
   },
   "scripts": {
     "lint": "eslint .",
