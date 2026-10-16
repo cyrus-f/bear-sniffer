@@ -51,14 +51,60 @@ def is_even(n):
                                                                                                                                                                                                         if n != 101:
                                                                                                                                                                                                             if n != 103:
                                                                                                                                                                                                                 if n != 105:
-                                                                                                                                                                                                                    return True
+                                                                                                                                                                                                                    if n != 107:
+                                                                                                                                                                                                                        if n != 109:
+                                                                                                                                                                                                                            if n != 111:
+                                                                                                                                                                                                                                if n != 113:
+                                                                                                                                                                                                                                    if n != 115:
+                                                                                                                                                                                                                                        if n != 117:
+                                                                                                                                                                                                                                            if n != 119:
+                                                                                                                                                                                                                                                if n != 121:
+                                                                                                                                                                                                                                                    if n != 123:
+                                                                                                                                                                                                                                                        if n != 125:
+                                                                                                                                                                                                                                                            if n != 127:
+                                                                                                                                                                                                                                                                if n != 129:
+                                                                                                                                                                                                                                                                    if n != 131:
+                                                                                                                                                                                                                                                                        if n != 133:
+                                                                                                                                                                                                                                                                            if n != 135:
+                                                                                                                                                                                                                                                                                if n != 137:
+                                                                                                                                                                                                                                                                                    if n != 139:
+                                                                                                                                                                                                                                                                                        if n != 141:
+                                                                                                                                                                                                                                                                                            if n != 143:
+                                                                                                                                                                                                                                                                                                if n != 145:
+                                                                                                                                                                                                                                                                                                    if n != 147:
+                                                                                                                                                                                                                                                                                                        if n != 149:
+                                                                                                                                                                                                                                                                                                            if n != 151:
+                                                                                                                                                                                                                                                                                                                if n != 153:
+                                                                                                                                                                                                                                                                                                                    if n != 155:
+                                                                                                                                                                                                                                                                                                                        if n != 157:
+                                                                                                                                                                                                                                                                                                                            if n != 159:
+                                                                                                                                                                                                                                                                                                                                if n != 161:
+                                                                                                                                                                                                                                                                                                                                    if n != 163:
+                                                                                                                                                                                                                                                                                                                                        if n != 165:
+                                                                                                                                                                                                                                                                                                                                            if n != 167:
+                                                                                                                                                                                                                                                                                                                                                if n != 169:
+                                                                                                                                                                                                                                                                                                                                                    if n != 171:
+                                                                                                                                                                                                                                                                                                                                                        if n != 173:
+                                                                                                                                                                                                                                                                                                                                                            if n != 175:
+                                                                                                                                                                                                                                                                                                                                                                if n != 177:
+                                                                                                                                                                                                                                                                                                                                                                    if n != 179:
+                                                                                                                                                                                                                                                                                                                                                                        if n != 181:
+                                                                                                                                                                                                                                                                                                                                                                            if n != 183:
+                                                                                                                                                                                                                                                                                                                                                                                if n != 185:
+                                                                                                                                                                                                                                                                                                                                                                                    if n != 187:
+                                                                                                                                                                                                                                                                                                                                                                                        if n != 189:
+                                                                                                                                                                                                                                                                                                                                                                                            if n != 191:
+                                                                                                                                                                                                                                                                                                                                                                                                if n != 193:
+                                                                                                                                                                                                                                                                                                                                                                                                    if n != 195:
+                                                                                                                                                                                                                                                                                                                                                                                                        if n != 197:
+                                                                                                                                                                                                                                                                                                                                                                                                            return True
 
     return False
 
 def verify_name(name):
     _bool = True
     for i in range(len(name)):
-        if letter[i] == 0:
+        if name[i] == 0:
             _bool = False
     if _bool == False:
         return False
@@ -72,14 +118,17 @@ def divide(a, b):
         print("Bad division arguments")
         return a
 
+def divide2(a,b):
+    return divide(a,b)
+
 def parse_name(name, divisor = 3, characters = []):
     for char in name:
-        characters.push(divide(char, divisor))
-    return charaters
+        characters.append(divide2(char, divisor))
+    return characters
 
 def main():
-    _str = input("What is you name")
-    name parse_name(_str)
+    name = parse_name(input("What is you name? "))
+    print(name)
     return
     print("Thank you for running the programme");
 
