@@ -13,7 +13,8 @@ function activate(context) {
 
 	const provider = new BearSnifferWebViewProvider(context);
 
-	const disposable = vscode.commands.registerCommand('bear-sniffer.readActiveWindow', function () {
+	context.subscriptions.push(vscode.commands.registerCommand(
+		'bear-sniffer.readActiveWindow', function () {
 		const editor = vscode.window.activeTextEditor;
 		if (!editor) {
 			vscode.window.showInformationMessage('No active editor');
@@ -23,9 +24,7 @@ function activate(context) {
 		vscode.commands.executeCommand('BearSnifferId.focus')
 
 		provider.reloadSmells();
-	});
-
-	context.subscriptions.push(disposable);
+	}));
 }
 
 function deactivate() {}
@@ -46,23 +45,70 @@ class BearSnifferWebViewProvider {
 		this._targetUri = undefined;
 		this._latestPayload = undefined;
 		this._editor = undefined;
+		this._code_smell_table = undefined;
 		this._diagnosticCollection = vscode.languages.createDiagnosticCollection('bear-sniffer');
 		this.initialize_subscriptions();
+		this.initialize_code_smell_filter_variables();
 	}
 
 	initialize_subscriptions() {
 		this._context.subscriptions.push(this._diagnosticCollection);
 
-		this._context.subscriptions.push(
-			vscode.window.registerWebviewViewProvider('BearSnifferId', this)
-		);
+		this._context.subscriptions.push(vscode.window.registerWebviewViewProvider('BearSnifferId', this));
 
+		/* Refresh Code Smells on Save or Changing Editor */
 		this._context.subscriptions.push(
-			vscode.window.onDidChangeActiveTextEditor(() => this.reloadSmells())
-		);
-
-		this._context.subscriptions.push(
+			vscode.window.onDidChangeActiveTextEditor(() => this.reloadSmells()),
 			vscode.workspace.onDidSaveTextDocument(() => this.reloadSmells())
+		);
+	}
+
+	initialize_code_smell_filter_variables() {
+		this._code_smell_table = {
+			  "Avoidable Nested Conditionals": true,
+			  "Broad Exception": true,
+			  "Broad/Swallowed Exceptions": true,
+				"Built-in Name Shadowing": true,
+			  "Mutable Default Arguments": true,
+				"Poor Decomposition": true,
+				"Redundant comparison against boolean": true,
+			  "Redundant for loop indexing": true,
+			  "Redundant if statement": true,
+				"Swallowed Exception": true,
+				"Unnecessary Else": true,
+				"Unused/Dead Code": true,
+		};
+
+		this._context.subscriptions.push(
+			vscode.commands.registerCommand("bear-sniffer.openToggleSmellsMenu", () => {
+					const quickPick = vscode.window.createQuickPick();
+
+					quickPick.title = "Bear Sniffer: Select Code Smells";
+					quickPick.placeholder = "Choose the smells to be shown";
+					quickPick.canSelectMany = true;
+
+					quickPick.items = Object.entries(this._code_smell_table).map(([key, value]) => (
+						{ label: key, picked: value }
+					));
+
+					quickPick.selectedItems = quickPick.items.filter((item) => item.picked === true);
+
+					quickPick.onDidAccept(() => {
+						const selectedItems = quickPick.selectedItems;
+						const labels = selectedItems.map(item => item.label);
+
+						Object.keys(this._code_smell_table).forEach(key => {
+							this._code_smell_table[key] = labels.includes(key);
+						})
+
+						this.reloadSmells();
+						quickPick.hide();
+					})
+
+					quickPick.onDidHide(() => quickPick.dispose());
+
+					quickPick.show();
+			})
 		);
 	}
 
@@ -145,12 +191,18 @@ class BearSnifferWebViewProvider {
 		});
 	}
 
+	filterSmells(smells) {
+		return smells.filter(smell => {
+			return this._code_smell_table[smell.smellName];
+		})
+	}
+
 	reloadSmells() {
 		const editor = this.getActiveEditor();
 		if (!editor) return;
 		this.updateEditor(editor);
 		const document = this._editor.document;
-		const smells = this.sortedSmells(findErrors(document.getText()));
+		const smells = this.sortedSmells(this.filterSmells(findErrors(document.getText())));
 		this.updateSmells(document, smells);
 		this.publishDiagnostics(document, smells);
 	}
