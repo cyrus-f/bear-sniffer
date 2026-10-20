@@ -73,7 +73,7 @@ module.exports = (ast) => {
             });
             seen.push(capture.captures[0].node.startPosition);
         } else if (qcase == 0) {
-            packet[seen] = {
+            packet[index] = {
                 "smellName": names[qcase],
                 "severity": "major",
                 "startPosition": capture.captures[0].node.startPosition,

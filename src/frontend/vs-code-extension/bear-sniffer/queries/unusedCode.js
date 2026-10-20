@@ -21,13 +21,18 @@ module.exports = (ast) => {
     const captures = query.matches(ast);
     var packet = [];
     for (capture of captures) {
-        const deadNode = capture.captures[1].node;
+        // comments aren't code, so skip past them
+        let deadNode = capture.captures[1].node;
+        while (deadNode && deadNode.type === "comment") {
+            deadNode = deadNode.nextSibling;
+        }
+        if (!deadNode) continue;
 
         // walk forward to the last statement in the block so the whole
         // dead-code region is highlighted, not just the first line after it
         let lastNode = deadNode;
-        while (lastNode.nextSibling) {
-            lastNode = lastNode.nextSibling;
+        for (let node = deadNode.nextSibling; node; node = node.nextSibling) {
+            if (node.type !== "comment") lastNode = node;
         }
 
         packet.push({

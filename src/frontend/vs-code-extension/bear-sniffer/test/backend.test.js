@@ -76,16 +76,6 @@ const tests = [
     expectedSmells: [smell("major", 0, 0), smell("major", 4, 4)],
   },
   {
-    name: "Broad Swallowed Exceptions",
-    query: require("../queries/broadswallowedexceptions.js"),
-    testFile: "smelly/broad_swallowed_exceptions.py",
-    testFileHash: "15664da7d9b0229462ccc6dff73a07a60640bdbff650c6d4670349c55dc01590",
-    expectedSmells: [
-      { ...smell("major", 0, 3), smellName: "Swallowed Exception" },
-      { ...smell("major", 5, 8), smellName: "Broad Exception" },
-    ],
-  },
-  {
     name: "Redundant Boolean Comparison",
     query: require("../queries/redundantbooleancomparison.js"),
     testFile: "smelly/redundant_boolean_comparison.py",

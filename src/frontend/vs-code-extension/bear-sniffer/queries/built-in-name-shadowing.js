@@ -47,14 +47,8 @@ function find(rootNode) {
         issues.push({
             smellName: "Built-in Name Shadowing",
             severity: "Major",
-            startPosition: {
-                column: node.startPosition.column + 1,
-                row: node.startPosition.row + 1
-            },
-            endPosition: {
-                column: node.endPosition.column + 1,
-                row: node.endPosition.row + 1
-            },
+            startPosition: node.startPosition,
+            endPosition: node.endPosition,
             description: `The name "${node.text}" hides a Python built-in. Choose a different name to avoid` +
             `confusion and accidental use of the wrong value.`
         
