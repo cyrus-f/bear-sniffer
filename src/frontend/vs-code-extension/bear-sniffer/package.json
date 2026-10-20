@@ -42,7 +42,8 @@
     ]
   },
   "scripts": {
-    "test": "vscode-test",
+    "test": "npm run test:unit",
+    "test:unit": "mocha --ui tdd",
     "build:webview": "npm run build --prefix webview-ui"
   },
   "devDependencies": {

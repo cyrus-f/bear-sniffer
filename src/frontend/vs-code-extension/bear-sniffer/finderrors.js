@@ -17,9 +17,9 @@ function findErrors(buffer) {
 
     var errors = [];
     
-    for (lambda of Queries) {
+    for (const [name, query] of Object.entries(Queries)) {
         //errors.push(lambda(tree.rootNode));
-        errors.push.apply(errors, lambda(tree.rootNode))
+        errors.push.apply(errors, query(tree.rootNode))
     }
 
     // tree walking
