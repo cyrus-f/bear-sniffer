@@ -3,7 +3,7 @@ const redundantIfReturn = require('./redundantifreturn.js');
 const redundantIndexing = require('./redundantindexing.js');
 const nestedConditionals = require('./nestedconditionals.js');
 const mutabledefaultargs = require('./mutabledefaultargs.js');
-const broadexceptions = require('./broadexception.js');
+const broadExceptions = require('./broadexception.js');
 const unnecessaryelse = require('./unnecessary-else.js');
 const builtinnameshadowing = require('./built-in-name-shadowing.js');
 const broadSwallowedExceptions = require('./broadswallowedexceptions.js');
@@ -14,11 +14,10 @@ module.exports = [
     redundantIfReturn,
     redundantIndexing,
     nestedConditionals,
-    mutabledefaultargs,
-    broadexceptions,
     unnecessaryelse,
     builtinnameshadowing,
-    broadSwallowedExceptions,
+    //broadSwallowedExceptions, // duplicate implementation of broadExceptions
+    broadExceptions,
     mutabledefaultargs,
     redundantbooleancomparison,
     longFunctions,

@@ -37,15 +37,14 @@ function find(rootNode) {
         const startLine = match.captures[0].node.startPosition;
         const endLine = match.captures[1].node.endPosition;
 
-        // disabling for now to test integrating with exsting logic
         issues.push(
             {
                 smellName: "Redundant for loop indexing",
                 severity: "minor",
                 startPosition: startLine,
                 endPosition: endLine,
-                // added to work with existing code that dosen't follow spec. should be removed later
-                description: "Instead of writing `for i in range(len(iterator)):` it is better to write `for i,x enumerate(iterator):"
+                description: "This loop accesses items through an unnecessary index. Iterate over" +
+                " the items directly, or use enumerate if their positions are also needed."
             }
         ) 
     }

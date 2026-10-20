@@ -7,34 +7,32 @@ const QUERY = `
 (try_statement
 (except_clause (block
 .
-(pass_statement)))
-)@try
+(pass_statement))) @try )
 
 (try_statement
 (except_clause (block
 .
-(expression_statement (ellipsis))))
-)@try
+(expression_statement (ellipsis)))) @try )
 
 (try_statement
 (except_clause
-. (block))) @try
+. (block)) @try )
 
 (try_statement
 (except_clause
-(as_pattern (identifier) @exp (#eq? @exp "BaseException")))) @try
+(as_pattern (identifier) @exp (#eq? @exp "BaseException"))) @try )
 
 (try_statement
 (except_clause
-(identifier)@exp (#eq? @exp "BaseException"))) @try
+(identifier)@exp (#eq? @exp "BaseException")) @try )
 
 (try_statement
 (except_clause
-(as_pattern (identifier) @exp (#eq? @exp "Exception")))) @try
+(as_pattern (identifier) @exp (#eq? @exp "Exception"))) @try )
 
 (try_statement
 (except_clause
-(identifier)@exp (#eq? @exp "Exception"))) @try
+(identifier)@exp (#eq? @exp "Exception")) @try )
 `
 
 const names = ["Swallowed Exception", "Broad Exception", "Broad Exception"];
