@@ -17,7 +17,7 @@ module.exports = (ast) => {
     const captures = query.matches(ast);
     var packet = [];
     for (capture of captures) {
-        console.log(capture.captures[1].node.type);
+        //console.log(capture.captures[1].node.type);
         if (!validTypes.includes(capture.captures[1].node.type)) {
             packet.push({
                 "smellName": "Mutable Default Argument",
