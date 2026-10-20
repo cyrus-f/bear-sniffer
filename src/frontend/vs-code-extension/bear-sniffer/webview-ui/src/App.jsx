@@ -6,8 +6,10 @@ import IssueFilter from './components/IssueFilter.jsx';
 import RefreshButton from './components/RefreshButton.jsx';
 import Severity from "../../Severity.js";
 import FileLabel from './components/FileLabel.jsx';
+import notPythonImage from "./images/no-python-bear.png";
 
 function App() {
+	const [ready, setReady] = useState(false);
 	const [allSmells, setAllSmells] = useState([]);
 	const [smellCounts, setSmellCounts] = useState({
 		[Severity.critical]: 0,
@@ -29,6 +31,8 @@ function App() {
 			if (!message || message.type !== 'updateSmells') {
 				return;
 			}
+
+			setReady(true);
 
 			const smells = Array.isArray(message.smells) ? message.smells : [] 
 			setAllSmells(smells);
@@ -74,8 +78,33 @@ function App() {
 
 	const filteredSmells = allSmells.filter((smell) => severityFilter[Severity.toSeverity(smell.severity)]);
 
+	const isPythonFileName = (fileLabel) => {
+		return fileLabel.endsWith(".py");
+	};
+
+	const showCorrectOutput = (fileLabel, smells) => {
+		const isPyFile = isPythonFileName(fileLabel);
+		if (isPyFile === false) {
+			return (
+				<img src={notPythonImage} alt="Not a python file" width="800" />
+			);
+		}
+
+		if (smells.length === 0) {
+			return (
+				<p className="empty">No Code Smells Found!</p>
+			);
+		} else {
+			return (
+				<div className="flex flex-col gap-1">
+					{smells.map((smell, index) => <IssueItem index={index} smellInfo={smell} gotoLineCallback={goToLine} /> )}
+				</div>
+			);
+		}
+	}
+
 	return (
-		<main className="flex flex-col gap-2">
+		<main className="flex flex-col gap-3">
 				<div className="
 					flex flex-row justify-between pb-2
 				">
@@ -83,16 +112,7 @@ function App() {
 					<RefreshButton refreshCallback={refreshSmells}/>
 				</div>
 				<FileLabel className="p-2" file={fileLabel} />
-				{filteredSmells.length === 0 ? (
-					<p className="empty">
-						{fileLabel ? `No code smells found in ${fileLabel}.` : 'Run Bear Sniff to analyse the active Python file.'}
-					</p>
-				) : (
-					<div className="flex flex-col gap-1">
-						{filteredSmells.map((smell, index) => <IssueItem index={index} smellInfo={smell} goToLineCallback={goToLine} />)}
-					</div>
-				)
-			}
+				{ ready ? showCorrectOutput(fileLabel, filteredSmells) : <p className="empty">Run Bear Sniff to analyse the active Python file.</p> }
 		</main>
 	);
 }
