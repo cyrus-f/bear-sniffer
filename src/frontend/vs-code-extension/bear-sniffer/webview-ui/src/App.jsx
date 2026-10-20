@@ -97,7 +97,7 @@ function App() {
 		} else {
 			return (
 				<div className="flex flex-col gap-1">
-					{smells.map((smell, index) => <IssueItem index={index} smellInfo={smell} gotoLineCallback={goToLine} /> )}
+					{smells.map((smell, index) => <IssueItem index={index} smellInfo={smell} goToLineCallback={goToLine} /> )}
 				</div>
 			);
 		}
