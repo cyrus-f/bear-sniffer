@@ -62,7 +62,8 @@ function find(rootNode) {
             severity: "minor",
             startPosition: start,
             endPosition: end,
-            description: "These nested conditions make the code harder to follow. Consider combining conditions with and or handling an early exit first."
+            description: "These nested conditions make the code harder to follow. Consider" +
+            " combining conditions with and or handling an early exit first."
         });
     }
     

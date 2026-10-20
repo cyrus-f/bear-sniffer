@@ -11,13 +11,13 @@ function find(rootNode) {
   (block
     .
     (pass_statement) @pass-only.pass
-    .)) @pass-only.handler
+    .)) @pass-only.except_clause
 
 ; 2a. bare except
 (except_clause
   .
   (block) @catch-all.block
-  .) @catch-all.handler
+  .) @catch-all.except_clause
 
 ; 2b. except BaseException:
 (except_clause
@@ -25,7 +25,7 @@ function find(rootNode) {
   (identifier) @catch-all.exception-name
   .
   (block)
-  (#eq? @catch-all.exception-name "BaseException")) @catch-all.handler
+  (#eq? @catch-all.exception-name "BaseException")) @catch-all.except_clause
 
 ; 2c. except BaseException as e:
 (except_clause
@@ -35,7 +35,7 @@ function find(rootNode) {
     alias: (as_pattern_target (identifier) @catch-all.alias))
   .
   (block)
-  (#eq? @catch-all.exception-name "BaseException")) @catch-all.handler
+  (#eq? @catch-all.exception-name "BaseException")) @catch-all.except_clause
 
 ; 3a. except Exception:
 (except_clause
@@ -43,7 +43,7 @@ function find(rootNode) {
   (identifier) @broad-exception.exception-name
   .
   (block)
-  (#eq? @broad-exception.exception-name "Exception")) @broad-exception.handler
+  (#eq? @broad-exception.exception-name "Exception")) @broad-exception.except_clause
 
 ; 3b. except Exception as e:
 (except_clause
@@ -53,30 +53,43 @@ function find(rootNode) {
     alias: (as_pattern_target (identifier) @broad-exception.alias))
   .
   (block)
-  (#eq? @broad-exception.exception-name "Exception")) @broad-exception.handler`;
+  (#eq? @broad-exception.exception-name "Exception")) @broad-exception.except_clause`;
 
     let issues = [];
     const query = new Query(Python, QUERY);
     const captures = query.captures(rootNode);
     for (const capture of captures) {
-        if (capture.name !== "except") {
+        if (!capture.name.includes("except_clause")) {
             continue;
         }
         const node = capture.node;
 
+        let description = "";
+        let smellName = "";
+        if (capture.name.includes("pass-only")) {
+            smellName = "Ignored Exception";
+            description = "This handler silently ignores an exception. Consider handling the failure explicitly, or let the exception propagate.";
+        } else if (capture.name.includes("catch-all")) {
+            smellName = "Catch-all Exception";
+            description = "This handler catches all exceptions, including attempts to stop the program. Consider catching specific expected exceptions.";
+        } else if (capture.name.includes("broad-exception")) {
+            smellName = "Broad Exception";
+            description = "This handler catches a broad range of errors and may hide bugs. Consider catching the specific exceptions you expect."
+        }
+
         issues.push({
-            smellName: "Broad/Swallowed Exceptions",
+            smellName: smellName,
             severity: "Major",
             startPosition: {
-                column: node.startPosition.column + 1,
-                row: node.startPosition.row + 1
+                column: node.startPosition.column,
+                row: node.startPosition.row
             },
             endPosition: {
-                column: node.endPosition.column + 1,
-                row: node.endPosition.row + 1
+                column: node.endPosition.column,
+                row: node.endPosition.row
             },
-            description: "add description here"
-        
+            description: description
+
         });
     }
 

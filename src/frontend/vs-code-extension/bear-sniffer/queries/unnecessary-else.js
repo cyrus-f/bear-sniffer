@@ -46,8 +46,14 @@ function find(rootNode) {
         issues.push({
             smellName: "Unnecessary Else",
             severity: "Minor",
-            startPosition: elseNode.startPosition,
-            endPosition: elseNode.endPosition,
+            startPosition: {
+                column: elseNode.startPosition.column,
+                row: elseNode.startPosition.row
+            },
+            endPosition: {
+                column: elseNode.endPosition.column,
+                row: elseNode.endPosition.row
+            },
             description: `The if branch always exits with ${KEYWORD_MAP[exitNode.type]}, so the ` +
                 `else adds unnecessary nesting. Consider moving the else body after the if and ` +
                 `reduce its indentation`,
