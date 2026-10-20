@@ -160,7 +160,7 @@ class BearSnifferWebViewProvider {
 			const range = document.lineAt(line).range;
 			const diagnostic = new vscode.Diagnostic(
 				range,
-				`${smell.message}: ${smell.suggestion}`,
+				`${smell.severity.toUpperCase()} ${smell.smellName}:\n${smell.description}`,
 				toDiagnosticSeverity(smell.severity)
 			);
 			diagnostic.source = 'bear-sniffer';
