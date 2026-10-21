@@ -56,8 +56,8 @@ const find = (ast) => {
             "description": "The use of an \"if" +
                 (capture.pattern < 2 ? " else" : "") +
                 "\" block where the different branches return a boolean is redundant. " +
-                "Concider simplifying to `return " +
-                (capture.pattern % 2 ? "not (condition)`" : "(condiditon)`")
+                "Consider simplifying to `return " +
+                (capture.pattern % 2 ? "not (condition)`" : "(condition)`")
         });
 
     }
