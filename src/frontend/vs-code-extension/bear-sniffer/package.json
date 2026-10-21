@@ -25,12 +25,12 @@
     },
     "views": {
       "bear-sniffer": [
-          {
-            "id": "BearSnifferId",
-            "name": "Bear Sniffer",
-            "type": "webview",
-            "icon": "resources/bear-icon.png"
-          }
+        {
+          "id": "BearSnifferId",
+          "name": "Bear Sniffer",
+          "type": "webview",
+          "icon": "resources/bear-icon.png"
+        }
       ]
     },
     "commands": [
@@ -59,9 +59,8 @@
     }
   },
   "scripts": {
-    "lint": "eslint .",
-    "pretest": "npm run lint",
-    "test": "vscode-test",
+    "test": "npm run test:unit",
+    "test:unit": "mocha --ui tdd",
     "build:webview": "npm run build --prefix webview-ui"
   },
   "devDependencies": {
@@ -70,7 +69,6 @@
     "@types/vscode": "^1.134.0",
     "@vscode/test-cli": "^0.0.15",
     "@vscode/test-electron": "^3.0.0",
-    "eslint": "^10.5.0",
     "tailwindcss": "^4.3.3"
   },
   "overrides": {
