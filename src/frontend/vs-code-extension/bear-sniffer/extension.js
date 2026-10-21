@@ -69,7 +69,7 @@ class BearSnifferWebViewProvider {
 			  "Broad Exception": true,
 			  "Broad/Swallowed Exceptions": true,
 				"Built-in Name Shadowing": true,
-			  "Mutable Default Arguments": true,
+			  "Mutable Default Argument": true,
 				"Poor Decomposition": true,
 				"Redundant comparison against boolean": true,
 			  "Redundant for loop indexing": true,
