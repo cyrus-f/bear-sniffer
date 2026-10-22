@@ -2,7 +2,7 @@
   "name": "bear-sniffer",
   "displayName": "bear-sniffer",
   "description": "A static analysis tool for education which identifies code smells",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "TheBears",
   "icon": "images/logo-resized.png",
   "engines": {
