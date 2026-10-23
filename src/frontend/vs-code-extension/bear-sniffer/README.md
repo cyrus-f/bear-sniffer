@@ -24,10 +24,10 @@ Identifies specific code smells in the current Python file, identifiying which l
     - Hit `CTRL + SHIFT + P` (or MacOS: `CMD SHIFT P`) and search for "Bear Sniff"
     - Go to the search bar and type ">", then search for "Bear Sniff"
     
-    ![alt text](<images/Bear Sniffer Guide 1.png>)
+    ![alt text](https://github.com/cyrus-f/bear-sniffer-images/blob/main/Bear%20Sniffer%20Guide%201.png?raw=true)
     - Open the `Bear Sniffer` tab with the bear icon (usually found on the left sidebar)
 
-    ![alt text](<images/Bear Sniffer Guide 2.png>)
+    ![alt text](https://github.com/cyrus-f/bear-sniffer-images/blob/main/Bear%20Sniffer%20Guide%202.png?raw=true)
 
 4. Open on your Python file
 
@@ -43,21 +43,21 @@ This means that you don't need to worry about Bear Sniffer picking up on smells 
 
 The UI for Bear Sniffer looks like this:
 
-![alt text](<images/Bear Sniffer Guide 4.png>)
+![alt text](https://github.com/cyrus-f/bear-sniffer-images/blob/main/Bear%20Sniffer%20Guide%204.png?raw=true)
 
 While you have Bear Sniffer open on a Python file it will show all detected smells, sorted by line number. Each line with a smell on it will be underlined with a colour indicating its urgency. Selecting a smell will expand it, presenting an explanation of what it means. This will also move your cursor to the line and highlight it. 
 
-![alt text](<images/Bear Sniffer Guide 5.png>)
+![alt text](https://github.com/cyrus-f/bear-sniffer-images/blob/main/Bear%20Sniffer%20Guide%205.png?raw=true)
 
 The filter buttons at the tope of the UI indicated the number of smells in each urgency category that has been detected. The categories are presented in blue, yellow and red for minor, major and critical smells respectively. Selecting the filter will let you filter for each urgency of smell.
 
-![alt text](<images/Bear Sniffer Guide 6.png>)
+![alt text](https://github.com/cyrus-f/bear-sniffer-images/blob/main/Bear%20Sniffer%20Guide%206.png?raw=true)
 
 
 
 If you have no smells in the file it will notify you. Note that if you have Bear Sniffer open on a non-Python file, it will inform you with a helpful image.
 
-![alt text](<images/HMM NO PYTHON.png>)
+![alt text](https://github.com/cyrus-f/bear-sniffer-images/blob/main/HMM%20NO%20PYTHON.png?raw=true)
 
 
 ## List of Code smells detected
