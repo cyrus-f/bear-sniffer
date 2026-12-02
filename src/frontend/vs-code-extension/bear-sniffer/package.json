@@ -2,9 +2,12 @@
   "name": "bear-sniffer",
   "displayName": "bear-sniffer",
   "description": "A static analysis tool for education which identifies code smells",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "TheBears",
   "icon": "images/logo-resized.png",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Studio3Build-2026s2/team-48-the-bears.git"},
   "engines": {
     "vscode": "^1.134.0"
   },
